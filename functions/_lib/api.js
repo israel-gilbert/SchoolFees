@@ -51,6 +51,7 @@ async function cg(env, path) {
   const base = env.COINGECKO_BASE_URL || "https://pro-api.coingecko.com/api/v3";
   const res = await fetch(`${base}${path}`, {
     headers: { "x-cg-pro-api-key": env.COINGECKO_API_KEY },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`CoinGecko request failed: ${res.status}`);
   return res.json();
@@ -74,12 +75,18 @@ async function livePayload(env) {
   };
   if (!xrows.length) throw new Error("CoinGecko xstocks-ecosystem category returned no tokens");
   const x = xrows[0];
+  // CoinGecko prices USDC in each currency. Normalize by USDC in USD
+  // so rates are true home currency per 1 USD, USD exactly 1. This is
+  // the single snapshot every section uses, no section recomputes FX.
+  const usdcUsd = fx["usd-coin"]?.usd;
+  if (!usdcUsd || usdcUsd <= 0) throw new Error("CoinGecko returned no USD rate");
   const rates = {};
   for (const c of HOME_CURRENCIES) {
     const v = fx["usd-coin"]?.[c.toLowerCase()];
     if (!v || v <= 0) throw new Error(`CoinGecko returned no ${c} rate`);
-    rates[c] = v;
+    rates[c] = v / usdcUsd;
   }
+  rates.USD = 1;
   return {
     source: "live",
     ngnPerUsd: rates.NGN,
@@ -106,16 +113,27 @@ export async function pricesPayload(env) {
 
 // Read-only wallet balances via Solana mainnet RPC. No keys, no
 // signing, no transactions. Address validated as base58 first.
+const RPC_ENDPOINTS = [
+  "https://api.mainnet-beta.solana.com",
+  "https://api.mainnet.solana.com",
+];
 async function solanaRpc(method, params) {
-  const res = await fetch("https://api.mainnet-beta.solana.com", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-  });
-  if (!res.ok) throw new Error(`Solana RPC returned ${res.status}`);
-  const j = await res.json();
-  if (j.error) throw new Error(j.error.message ?? "Solana RPC error");
-  return j.result;
+  let lastError = null;
+  for (const endpoint of RPC_ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) throw new Error(`Solana RPC returned ${res.status}`);
+      const j = await res.json();
+      if (j.error) throw new Error(j.error.message ?? "Solana RPC error");
+      return j.result;
+    } catch (err) { lastError = err; }
+  }
+  throw lastError ?? new Error("Solana RPC unavailable");
 }
 
 export async function balancePayload(address) {
@@ -124,6 +142,7 @@ export async function balancePayload(address) {
   }
   const bal = await solanaRpc("getBalance", [address, { commitment: "confirmed" }]);
   const tokens = {};
+  let partial = false;
   for (const prog of [
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
     "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
@@ -134,16 +153,17 @@ export async function balancePayload(address) {
       ]);
       for (const a of r.value ?? []) {
         const info = a.account.data.parsed.info;
-        tokens[info.mint] = (tokens[info.mint] ?? 0) + (info.tokenAmount.uiAmount ?? 0);
+        tokens[info.mint] = (tokens[info.mint] ?? 0) + Number(info.tokenAmount.uiAmountString ?? info.tokenAmount.uiAmount ?? 0);
       }
     } catch {
-      // One token program failing should not hide the other.
+      partial = true;
     }
   }
   return {
     address,
     sol: (bal.value ?? 0) / 1e9,
     tokens,
+    partial,
     fetchedAt: new Date().toISOString(),
   };
 }
