@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolFees - Will school fees be covered, anywhere?</title>
+<meta name="description" content="School fees are often fixed in dollars while families save in another currency. SchoolFees prices a fee-covering basket live and answers in your currency: covered, short, or ahead.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b3d2e'/%3E%3Cpath d='M32 15 10 26l22 11 18-9v13' fill='none' stroke='%23c8f169' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 32v10c0 4 6 7 13 7s13-3 13-7V32' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#14231d; --muted:#5c6b64; --cream:#fffaf1; --paper:#ffffff;
+  --green:#0b3d2e; --green2:#116149; --mint:#e7f4ec; --lime:#c8f169;
+  --amber:#b45309; --amber-bg:#fef3c7; --red:#b42318; --red-bg:#fef0ee;
+  --line:#e7ded0; --shadow:0 18px 45px rgba(20,35,29,.10),0 3px 10px rgba(20,35,29,.06);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--green2)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #2f9e6e;outline-offset:3px;border-radius:10px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,250,241,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(231,222,208,.8)}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;font-size:21px;letter-spacing:-.02em;min-height:44px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--green);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 8px 18px rgba(11,61,46,.25)}
+.nav-links{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:12px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:#fff;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:12.5px;letter-spacing:.06em;padding:9px 13px;border-radius:999px;min-height:36px;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.live{background:var(--mint);color:#0b6b3a}
+.pill.sample{background:var(--amber-bg);color:var(--amber)}
+/* Hero */
+.hero{padding-top:52px;padding-bottom:34px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:start}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--green2);margin:6px 0 14px}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;font-weight:850}
+h1 .hl{color:var(--green2);box-shadow:inset 0 -.32em 0 var(--lime)}
+.lede{font-size:19px;line-height:1.55;color:#3d4d45;margin:0 0 24px;max-width:34em}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.trust li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:650;color:#33463c;display:flex;gap:8px;align-items:center}
+.rate-card{margin-top:26px;background:var(--green);color:#fff;border-radius:var(--radius);padding:20px 22px;display:flex;justify-content:space-between;gap:18px;align-items:center;box-shadow:var(--shadow)}
+.rate-card small{display:block;color:#bfe3d2;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin-bottom:6px}
+.rate-big{font-size:30px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rate-sub{color:#d7ecdf;font-size:14px;line-height:1.45;text-align:right}
+/* Input card */
+.card{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.plan{padding:26px}
+.plan h2{margin:0 0 6px;font-size:23px;letter-spacing:-.02em}
+.plan .sub{color:var(--muted);line-height:1.5;margin:0 0 20px;font-size:15px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:750;font-size:14.5px;margin-bottom:8px}
+.field .hint{font-weight:500;color:var(--muted);font-size:13px}
+.input-wrap{position:relative}
+.prefix{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--muted);pointer-events:none}
+input[type=number],input[type=date],input[type=text]{width:100%;min-height:56px;border:1.5px solid #d9d2c4;border-radius:16px;background:#fffdf8;padding:14px 16px 14px 42px;font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=date],input[type=text]{padding-left:16px;font-size:16.5px}
+input:focus{border-color:var(--green2);outline:none;box-shadow:0 0 0 4px rgba(17,97,73,.14)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cta{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--green);color:#fff;font-size:17px;font-weight:850;cursor:pointer;box-shadow:0 12px 24px rgba(11,61,46,.24);transition:transform .15s ease,background .15s ease}
+.cta:hover{background:var(--green2)}
+.cta:active{transform:scale(.99)}
+.micro{font-size:13px;color:var(--muted);line-height:1.5;text-align:center;margin:13px 4px 0}
+/* Sections */
+section{padding:30px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+.sec-head h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.03em;margin:0}
+.sec-head p{color:var(--muted);line-height:1.55;margin:6px 0 0;max-width:38em}
+.for-line{font-weight:750;color:var(--green2)}
+/* Verdict */
+.verdict{border-radius:28px;padding:30px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.verdict.ahead{background:linear-gradient(135deg,#0b3d2e,#116149 62%,#17805c)}
+.verdict.covered{background:linear-gradient(135deg,#0b3d2e,#116149)}
+.verdict.short{background:linear-gradient(135deg,#7c2d12,#b45309)}
+.v-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.v-label{font-size:13px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.v-days{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:999px;font-weight:750;font-size:13.5px}
+.v-big{font-size:clamp(42px,6vw,68px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:16px 0 10px;font-variant-numeric:tabular-nums}
+.v-text{font-size:18px;line-height:1.55;max-width:42em;margin:0;color:rgba(255,255,255,.94)}
+.v-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.v-stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:15px}
+.v-stat small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.85;margin-bottom:7px}
+.v-stat strong{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* Basket */
+.basket-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.leg{padding:21px}
+.leg-top{display:flex;gap:13px;align-items:center;margin-bottom:15px}
+.leg-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;flex:0 0 auto}
+.leg h3{margin:0;font-size:17.5px;letter-spacing:-.01em;line-height:1.3}
+.leg .sym{color:var(--muted);font-size:13.5px;font-weight:650;margin-top:3px}
+.leg .weight{margin-left:auto;font-size:23px;font-weight:900;font-variant-numeric:tabular-nums}
+.bar{height:11px;background:#f0e9dc;border-radius:999px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;border-radius:999px}
+.leg-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.leg-nums small{display:block;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.leg-nums strong{font-size:15.5px;font-variant-numeric:tabular-nums;word-break:break-word}
+.change{font-weight:800;font-size:13px}
+.up{color:#0b7a43}.down{color:var(--red)}
+.glide{display:flex;gap:13px;align-items:flex-start;background:var(--mint);border:1px solid #cfe7d8;border-radius:20px;padding:18px 20px;margin-top:16px;line-height:1.55;color:#234438}
+.glide strong{color:var(--green)}
+/* Scenarios */
+.scen-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.scen{padding:19px 17px;text-align:left}
+.scen.now{border:2px solid var(--green2)}
+.scen small{display:block;color:var(--muted);font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.scen .r{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.scen .row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--muted);margin-top:11px;font-variant-numeric:tabular-nums}
+.scen .row b{color:var(--ink)}
+.scen .gap{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-weight:900;font-size:16.5px;font-variant-numeric:tabular-nums}
+.gap-pos{color:#0b7a43}.gap-neg{color:var(--red)}
+/* How */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{padding:24px}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:16px}
+.step h3{margin:0 0 9px;font-size:19px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);line-height:1.6}
+.limits{margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;line-height:1.65;color:#3d4d45}
+.limits strong{color:var(--ink)}
+footer{padding:28px 0 44px;color:var(--muted);font-size:14px;line-height:1.65}
+.foot-in{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.banner{margin-top:18px;border-radius:16px;padding:14px 17px;font-size:14.5px;line-height:1.55;border:1px solid}
+.banner.live{background:var(--mint);border-color:#bfe0cd;color:#174c34}
+.banner.sample{background:var(--amber-bg);border-color:#f2d492;color:#7c4a03}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .scen-grid{grid-template-columns:repeat(2,1fr)}
+  .how-grid{grid-template-columns:1fr}
+  .v-stats{grid-template-columns:repeat(2,1fr)}
+  .nav-links a{display:none}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .hero{padding-top:34px;padding-bottom:22px}
+  .two{grid-template-columns:1fr}
+  .basket-grid{grid-template-columns:1fr}
+  .scen-grid{grid-template-columns:1fr 1fr}
+  .plan{padding:22px 19px}
+  .verdict{padding:24px 20px}
+  .rate-card{flex-direction:column;align-items:flex-start}
+  .rate-sub{text-align:left}
+  .leg-nums{grid-template-columns:1fr 1fr}
+  .brand{font-size:19px}
+}
+@media (max-width:390px){
+  .scen-grid{grid-template-columns:1fr}
+  .v-stats{grid-template-columns:1fr 1fr}
+  h1{font-size:37px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
+
+/* v3 research tokens: Wise calculator, Revolut radius/spacing, Apple HIG, PiggyVest goal, portfolio donut */
+.hero-band{background:radial-gradient(900px 480px at 85% -10%,#17614a 0%,transparent 55%),linear-gradient(160deg,#082e22,#0b3d2e 55%,#0e4a37);color:#fff;border-radius:0 0 36px 36px;padding-bottom:56px}
+.hero-band .eyebrow{color:var(--lime)}
+.hero-band h1{color:#fff}
+.hero-band h1 .hl{color:#fff;box-shadow:inset 0 -.32em 0 rgba(200,241,105,.55)}
+.hero-band .lede{color:#d9ece1}
+.hero-band .trust li{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);color:#eef7f1}
+.hero-band .rate-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.hero-band .banner.live{background:rgba(200,241,105,.14);border-color:rgba(200,241,105,.35);color:#eaffd8}
+.hero-band .banner.sample{background:rgba(254,243,199,.14);border-color:rgba(254,243,199,.4);color:#fff3cd}
+.nav.dark{background:rgba(8,46,34,.88);border-bottom-color:rgba(255,255,255,.12)}
+.nav.dark .brand{color:#fff}
+.nav.dark .nav-links a{color:#cfe6d8}
+.nav.dark .nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.calc-stack{display:grid;gap:0}
+.calc-field{border:1.5px solid #d9d2c4;border-radius:18px;background:#fffdf8;padding:14px 16px;transition:box-shadow .15s ease,border-color .15s ease}
+.calc-field:focus-within{border-color:var(--green2);box-shadow:inset 0 0 0 1px var(--green2),0 0 0 4px rgba(17,97,73,.13)}
+.calc-field label{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.cur-chip{background:var(--green);color:#fff;font-weight:850;font-size:12.5px;letter-spacing:.05em;padding:6px 11px;border-radius:999px}
+.cur-chip.ngn{background:#e7f4ec;color:var(--green)}
+.calc-field input{border:0!important;box-shadow:none!important;background:transparent!important;padding:2px 0!important;min-height:44px;font-size:27px;font-weight:850;letter-spacing:-.02em;width:100%}
+.calc-field input[type=date]{font-size:19px}
+.connector{display:flex;align-items:center;gap:12px;padding:10px 6px;color:var(--muted);font-size:13.5px;font-weight:700}
+.connector::before,.connector::after{content:"";height:1px;background:var(--line);flex:1}
+.connector .swap{width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{min-height:44px;padding:10px 15px;border-radius:999px;border:1.5px solid #d9d2c4;background:#fff;font-weight:750;font-size:14px;cursor:pointer;color:#33463c}
+.chip:hover{border-color:var(--green2);color:var(--green)}
+.cta{border-radius:999px;min-height:56px}
+.verdict-grid{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}
+.ring-wrap{position:relative;width:176px;height:176px;margin:0 auto}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-centre{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-pct{font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ring-cap{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.88;margin-top:6px}
+.pace{margin-top:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.55}
+.alloc-grid{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+.donut-card{padding:26px;text-align:center;position:sticky;top:92px}
+.donut-wrap{position:relative;width:220px;height:220px;margin:6px auto 14px}
+.donut-wrap svg{transform:rotate(-90deg)}
+.donut-centre{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 48px}
+.donut-centre small{color:var(--muted);font-weight:800;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+.donut-centre strong{font-size:23px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:5px 0 3px}
+.donut-centre span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.leg-row{display:grid;grid-template-columns:14px 1fr auto;gap:13px;align-items:center;padding:17px 19px;border-radius:20px;transition:background .15s ease,opacity .15s ease}
+.leg-row:hover,.leg-row:focus-within{background:#fff}
+.leg-dot{width:13px;height:13px;border-radius:50%}
+.leg-main h3{margin:0;font-size:16.5px;letter-spacing:-.01em}
+.leg-main .sym{color:var(--muted);font-size:13px;font-weight:650;margin-top:3px;line-height:1.45}
+.leg-side{text-align:right}
+.leg-side .amt{font-weight:900;font-size:16.5px;font-variant-numeric:tabular-nums}
+.leg-side .units{color:var(--muted);font-size:13px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
+.leg-bar{grid-column:2/4;height:7px;background:#f0e9dc;border-radius:999px;overflow:hidden}
+.leg-bar i{display:block;height:100%;border-radius:999px}
+.alloc-list{display:grid;gap:4px;background:transparent}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stage{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:16px;color:var(--muted)}
+.stage.on{border-color:var(--green2);background:var(--mint);color:#234438}
+.stage b{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}
+.stage span{font-size:13.5px;line-height:1.5}
+.scen-bar{height:9px;background:#f0e9dc;border-radius:999px;overflow:hidden;margin-top:13px}
+.scen-bar i{display:block;height:100%;border-radius:999px}
+.bottom-bar{display:none}
+.skeleton{position:relative;overflow:hidden;color:transparent!important}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 1.2s infinite}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.invalid{background:var(--amber-bg);border:1px solid #f2d492;color:#7c4a03;border-radius:20px;padding:22px;font-size:17px;line-height:1.6}
+@media (max-width:900px){
+  .alloc-grid{grid-template-columns:1fr}
+  .donut-card{position:static}
+  .verdict-grid{grid-template-columns:1fr;text-align:left}
+  .ring-wrap{margin:0}
+}
+@media (max-width:700px){
+  .bottom-bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:rgba(8,46,34,.94);backdrop-filter:blur(16px);color:#fff;border-radius:22px;padding:13px 14px;gap:13px;align-items:center;box-shadow:0 18px 40px rgba(8,46,34,.35)}
+  .bottom-bar .bb-text{flex:1;min-width:0}
+  .bottom-bar small{display:block;color:#bfe3d2;font-weight:800;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+  .bottom-bar strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bottom-bar button{min-height:50px;border:0;border-radius:999px;background:var(--lime);color:#163300;font-weight:900;padding:12px 19px;cursor:pointer;white-space:nowrap}
+  body{padding-bottom:104px}
+  .stepper{grid-template-columns:1fr}
+  .leg-row{grid-template-columns:12px 1fr auto;padding:15px 14px}
+}
+
+
+/* v3 global professional polish */
+:root{--muted:#4f6057;--warm:#f3c96b}
+body{font-size:16px}
+.hero-band{background:radial-gradient(760px 420px at 88% -8%,rgba(243,201,107,.28),transparent 58%),radial-gradient(900px 480px at 85% -10%,#17614a 0%,transparent 55%),linear-gradient(160deg,#082e22,#0b3d2e 55%,#0e4a37)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:8px 12px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.sec-eyebrow{font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--green2);margin:0 0 10px}
+select{font:inherit}
+.cur-select{min-height:44px;border:1.5px solid #cfd8cf;border-radius:999px;background:#e7f4ec;color:var(--green);font-weight:850;font-size:13.5px;padding:8px 32px 8px 13px;cursor:pointer;max-width:150px}
+.cur-select:focus-visible{outline:3px solid #2f9e6e;outline-offset:2px}
+.global-note{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
+input[type=date]{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#5c6b64 50%),linear-gradient(135deg,#5c6b64 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:42px;color-scheme:light}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;right:0;width:48px;height:100%;cursor:pointer}
+.faq{display:grid;gap:12px;margin-top:18px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+.faq summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;color:var(--green2);font-weight:500}
+.faq details[open] summary::after{content:"-"}
+.faq p{color:var(--muted);line-height:1.65;margin:0 0 18px;max-width:68ch}
+.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.trust-strip div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px}
+.trust-strip b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px}
+.trust-strip span{color:#cfe6d8;font-size:13px;line-height:1.45}
+.skel-card{border-radius:28px;padding:30px;background:#fff;border:1px solid var(--line)}
+.skel-line{height:18px;border-radius:999px;background:#eee5d5;margin:14px 0;position:relative;overflow:hidden}
+.skel-line.big{height:54px;width:min(520px,85%)}
+.skel-line.mid{width:min(640px,95%)}
+@media(max-width:900px){.trust-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+ .leg-row{grid-template-columns:12px 1fr;gap:10px 12px;padding:16px}
+ .leg-side{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+ .leg-side .units{margin-top:0}
+ .leg-bar{grid-column:2}
+ .leg-main .sym{font-size:12.5px}
+ .donut-wrap{width:196px;height:196px}
+ .donut-wrap svg{width:196px;height:196px}
+ .calc-field input{font-size:24px}
+ .cur-select{max-width:132px}
+ .trust-strip{grid-template-columns:1fr 1fr}
+ .sec-head{margin-bottom:14px}
+}
+@media(max-width:620px){.trust-strip{display:none}.hero{padding-top:28px}.rate-card{display:none}.hero .banner{margin-top:14px;font-size:13.5px;padding:11px 14px}}
+@media(max-width:390px){.trust-strip{grid-template-columns:1fr}.chip{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="hero-band">
+<header class="nav dark">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="SchoolFees home">
+      <span class="mark" aria-hidden="true">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.5 9 12 14l8-4.2V15" stroke="#c8f169" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg>
+      </span>
+      SchoolFees
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#plan">Your plan</a>
+      <a href="#basket">The basket</a>
+      <a href="#scenarios">If currency moves</a>
+      <a href="#how">How it works</a>
+      <span class="pill sample" id="livePill"><span class="dot" aria-hidden="true"></span><span id="livePillText">LOADING</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">For families everywhere</p>
+        <h1>Will school fees be <span class="hl">covered</span> on time?</h1>
+        <p class="lede">Fees are often fixed in dollars, while you save in your own currency. Enter the fee, the due date, and what you have now. SchoolFees prices a basket live and answers in your currency: covered, short, or ahead, and by how much. Nigeria is featured first, with live Naira pricing.</p>
+        <ul class="trust">
+          <li>No wallet needed to try it</li>
+          <li>Live prices, your currency</li>
+          <li>Exact top-up if you are short</li>
+        </ul>
+        <div class="trust-strip" aria-label="Why families can trust the answer">
+          <div><b>Live market data</b><span>Rates and basket prices from CoinGecko API.</span></div>
+          <div><b>Global by design</b><span>Save in one currency, fees due in dollars.</span></div>
+          <div><b>No wallet to try</b><span>Check the plan before moving any money.</span></div>
+          <div><b>Honest limits</b><span>Planning only, no return is promised.</span></div>
+        </div>
+        <div class="rate-card" aria-live="polite">
+          <div>
+            <small id="rateLabel">Sample rate</small>
+            <div class="rate-big" id="rateBig">&#8358;1,400 <span style="font-size:16px;font-weight:700">per dollar</span></div>
+          </div>
+          <div class="rate-sub" id="rateSub">Sample prices only.<br>Data by CoinGecko API.</div>
+        </div>
+        <div class="banner sample" id="banner"><strong>SAMPLE PRICES, not live.</strong> The figures below use illustrative prices until live prices load. Data by CoinGecko API.</div>
+      </div>
+
+      <form class="card plan" id="plan" aria-label="Your fee plan">
+        <h2>Your fee plan</h2>
+        <p class="sub">Like a currency calculator, but the result is whether fees are covered on time.</p>
+        <div class="calc-stack">
+          <div class="calc-field">
+            <label for="naira"><span id="homeLabel">You have now, in Naira</span>
+              <select class="cur-select" id="currency" aria-label="Home currency">
+                <option value="NGN" selected>NGN &#8358;</option>
+                <option value="USD">USD $</option>
+                <option value="GBP">GBP &#163;</option>
+                <option value="EUR">EUR &#8364;</option>
+                <option value="KES">KES KSh</option>
+                <option value="GHS">GHS GH&#8373;</option>
+                <option value="ZAR">ZAR R</option>
+              </select></label>
+            <input id="naira" type="text" value="2,800,000" min="0" step="any" inputmode="numeric" aria-describedby="nairaHint">
+          </div>
+          <div class="connector"><span class="swap" aria-hidden="true">&#8645;</span><span id="rateLine">Rate loading, Data by CoinGecko API</span></div>
+          <div class="calc-field">
+            <label for="fee">School fee due <span class="cur-chip">USD $</span></label>
+            <input id="fee" type="text" value="2,000" min="0" step="any" inputmode="decimal">
+          </div>
+        </div>
+        <div class="chips" id="chips" aria-label="Quick amounts">
+          <button type="button" class="chip" data-set-naira="1000000">&#8358;1m</button>
+          <button type="button" class="chip" data-set-naira="2000000">&#8358;2m</button>
+          <button type="button" class="chip" data-set-naira="2800000">&#8358;2.8m</button>
+          <button type="button" class="chip" data-set-naira="4000000">&#8358;4m</button>
+        </div>
+        <p class="global-note" id="currencyNote">Live rate for your selected currency, from CoinGecko API. Switching currency converts your amount so the plan stays the same.</p><p class="sr" id="nairaHint">Amount in your home currency that you have today toward the fee.</p>
+        <div class="two" style="margin-top:14px">
+          <div class="field">
+            <label for="due">Fees due</label>
+            <input id="due" type="date" value="2027-09-01"><p class="global-note" id="dueHint">1 Sept 2027</p>
+          </div>
+          <div class="field">
+            <label for="child">Child or school <span class="hint">optional</span></label>
+            <input id="child" type="text" placeholder="Ada, Year 9" autocomplete="off">
+          </div>
+        </div>
+        <button class="cta" type="submit">See if I am covered</button>
+        <p class="micro">Planning only. No real money moves here, and wallet connect is not built yet.</p>
+      </form>
+    </div>
+  </div>
+
+  </div>
+  <section aria-labelledby="verdictTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">The answer</p><h2 id="verdictTitle">Your answer, in your currency</h2>
+          <p id="forLine">Based on the fee, date and amount above, priced at the rate shown.</p>
+        </div>
+      </div>
+      <div id="verdict" aria-live="polite"><div class="skel-card" aria-label="Loading your answer"><div class="skel-line" style="width:180px"></div><div class="skel-line big"></div><div class="skel-line mid"></div></div></div>
+    </div>
+  </section>
+
+  <section id="basket" aria-labelledby="basketTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">The basket</p><h2 id="basketTitle">What your money buys</h2>
+          <p>Leg by leg, in units, your currency and dollars. The closer the due date, the more the basket moves toward dollars.</p>
+        </div>
+      </div>
+      <div class="alloc-grid"><div class="card donut-card" id="donut"></div><div class="alloc-list" id="legs"></div></div>
+      <div class="stepper" id="stepper"></div>
+      <div class="glide" id="glide"></div>
+    </div>
+  </section>
+
+  <section id="scenarios" aria-labelledby="scenTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">Stress test</p><h2 id="scenTitle">If your currency moves</h2>
+          <p>See the shortfall before fees are due, not after. Each card holds the basket in dollars and moves only the rate.</p>
+        </div>
+      </div>
+      <div class="scen-grid" id="scen"></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-eyebrow">Simple by design</p><h2 id="howTitle">How it works</h2><p>Built for a parent checking one important date, wherever home is.</p></div>
+      </div>
+      <div class="how-grid">
+        <article class="card step"><div class="step-num">1</div><h3>Start from the fee</h3><p>Not from a wallet. Tell SchoolFees what the school will charge, when it is due, and what you have in your home currency today.</p></article>
+        <article class="card step"><div class="step-num">2</div><h3>Price the basket live</h3><p>USDC, tokenized gold, Bitcoin, tokenized stocks and SOL, priced through CoinGecko API, with your live home-currency rate.</p></article>
+        <article class="card step"><div class="step-num">3</div><h3>Act while there is time</h3><p>Covered, short with the exact top-up, or ahead. As the date gets closer, the plan de-risks toward USDC.</p></article>
+      </div>
+      <div class="faq" aria-label="Questions families ask">
+        <details><summary>Does this work outside Nigeria?</summary><p>Yes. Choose your home currency above. SchoolFees uses live CoinGecko rates for Naira, US dollars, pounds, euros, Kenyan shillings, Ghana cedis and South African rand. The fee stays in US dollars, which is how many international and private schools bill.</p></details>
+        <details><summary>Is my money invested here?</summary><p>No. This preview is a planning calculator. Wallet connect and on-chain holding are not built yet, and no real money moves here.</p></details>
+        <details><summary>Can the basket go down?</summary><p>Yes. Gold, Bitcoin, tokenized stocks and SOL can fall. That is why the mix moves toward USDC as the due date gets closer, and why no return is promised.</p></details>
+        <details><summary>Where do prices come from?</summary><p>Live basket prices and home-currency rates come through the server from CoinGecko API. If live data is unavailable, the page labels figures SAMPLE and never presents them as live.</p></details>
+      </div>
+      <div class="limits">
+        <strong>Honest limits.</strong> This is a planning tool, not financial advice. Prices move, and the basket can go down as well as up. Stablecoins aim to hold dollar value, they do not pay interest here. Tokenized stocks carry issuer risk and are not available to US persons. Wallet connect and on-chain holding are not built yet, so no real money moves in this demo. Data by CoinGecko API.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong style="color:var(--ink)">SchoolFees</strong><br>Fees in dollars. Answers in your currency, anywhere.</div>
+    <div>Live prices and home-currency rates: Data by CoinGecko API.<br>Sample figures are always labelled SAMPLE and are never presented as live.</div>
+  </div>
+</footer>
+
+<div class="bottom-bar" id="bottomBar"><div class="bb-text"><small id="bbLabel">Your answer</small><strong id="bbValue">Loading prices</strong></div><button type="button" id="bbBtn">See verdict</button></div>
+<script>
+// Prices: live from /api/prices when served by src/server.ts (the
+// CoinGecko key stays on the server). On a static host with no API,
+// this falls back to clearly labelled SAMPLE prices. Sample figures
+// must never be presented as live. Data by CoinGecko API.
+const CUR = {
+  NGN: { name: "Naira", sym: "\u20A6", locale: "en-NG", chips: [1000000,2000000,2800000,4000000], chipLabels: ["\u20A61m","\u20A62m","\u20A62.8m","\u20A64m"] },
+  USD: { name: "US dollars", sym: "$", locale: "en-US", chips: [1000,2000,2500,4000], chipLabels: ["$1k","$2k","$2.5k","$4k"] },
+  GBP: { name: "pounds", sym: "\u00A3", locale: "en-GB", chips: [800,1600,2000,3200], chipLabels: ["\u00A3800","\u00A31.6k","\u00A32k","\u00A33.2k"] },
+  EUR: { name: "euros", sym: "\u20AC", locale: "en-IE", chips: [900,1800,2300,3600], chipLabels: ["\u20AC900","\u20AC1.8k","\u20AC2.3k","\u20AC3.6k"] },
+  KES: { name: "Kenyan shillings", sym: "KSh ", locale: "en-KE", chips: [130000,260000,360000,520000], chipLabels: ["KSh 130k","KSh 260k","KSh 360k","KSh 520k"] },
+  GHS: { name: "Ghana cedis", sym: "GH\u20B5", locale: "en-GH", chips: [12000,24000,33000,48000], chipLabels: ["GH\u20B512k","GH\u20B524k","GH\u20B533k","GH\u20B548k"] },
+  ZAR: { name: "South African rand", sym: "R", locale: "en-ZA", chips: [18000,36000,49000,72000], chipLabels: ["R18k","R36k","R49k","R72k"] },
+};
+let home = "NGN";
+const SAMPLE = { source: "sample", ngnPerUsd: 1400, rates: { NGN:1400, USD:1, GBP:0.79, EUR:0.92, KES:129, GHS:12.4, ZAR:18.1 }, legs: [
+  { label: "USDC (stablecoin)", symbol: "USDC", priceUsd: 1, change24hPct: 0 },
+  { label: "Tokenized gold (Tether Gold)", symbol: "XAUt", priceUsd: 4180, change24hPct: null },
+  { label: "Bitcoin", symbol: "BTC", priceUsd: 90500, change24hPct: null },
+  { label: "Tokenized stocks (Solana) - Tokenized stock (SAMPLE)", symbol: "xSTK", priceUsd: 175, change24hPct: null },
+  { label: "Solana", symbol: "SOL", priceUsd: 142, change24hPct: null },
+]};
+let DATA = SAMPLE;
+const LEG_STYLE = [
+  { bg: "#2775ca", short: "$", note: "Dollar stablecoin, the anchor" },
+  { bg: "#b8860b", short: "Au", note: "Gold, tokenized" },
+  { bg: "#f7931a", short: "B", note: "Bitcoin" },
+  { bg: "#116149", short: "St", note: "Tokenized stock on Solana" },
+  { bg: "#6d4bd8", short: "S", note: "Solana" },
+];
+function weights(days) {
+  if (days > 180) return { w: [0.40, 0.20, 0.15, 0.15, 0.10], name: "Growth", why: "More than 6 months to go, so the basket can carry growth legs alongside dollars." };
+  if (days > 90) return { w: [0.55, 0.20, 0.10, 0.10, 0.05], name: "Balanced", why: "3 to 6 months to go, so more than half sits in USDC while the rest still works." };
+  return { w: [0.70, 0.15, 0.05, 0.10, 0.00], name: "Protect", why: "Under 3 months to go, so the basket mostly holds dollars. The fee is fixed in dollars, certainty matters more than growth now." };
+}
+const fmt = (n) => CUR[home].sym + Math.round(n).toLocaleString(CUR[home].locale);
+const fmtRate = (r) => CUR[home].sym + r.toLocaleString(CUR[home].locale, { minimumFractionDigits: r < 2 ? 4 : r < 30 ? 2 : 0, maximumFractionDigits: r < 2 ? 4 : r < 30 ? 2 : 0 });
+const fmtUsd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function cleanLabel(label) {
+  return label.replace(" (stablecoin)", "").replace(" (Tether Gold)", "").replace(" (Solana)", "");
+}
+function render() {
+  const fee = Math.max(0, Number(String(document.getElementById("fee").value).replace(/[^0-9.]/g, "")) || 0);
+  const due = document.getElementById("due").value || "2027-09-01";
+  const naira = Math.max(0, Number(String(document.getElementById("naira").value).replace(/[^0-9.]/g, "")) || 0); // home-currency amount
+  const child = document.getElementById("child").value.trim();
+  const days = Math.max(0, Math.round((new Date(due + "T00:00:00Z") - Date.now()) / 86400000));
+  const g = weights(days);
+  const rate = (DATA.rates && DATA.rates[home]) || DATA.ngnPerUsd;
+  const basketUsd = rate > 0 ? naira / rate : 0;
+  const gapUsd = Math.round((basketUsd - fee) * 100) / 100 || 0;
+  const gapN = Math.round(gapUsd * rate) || 0;
+  const kind = gapUsd < 0 ? "short" : (Math.abs(gapUsd) < 0.01 ? "covered" : "ahead");
+  const dueNice = new Date(due + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+  document.getElementById("dueHint").textContent = dueNice;
+  document.getElementById("forLine").innerHTML = child
+    ? "For <span class=\"for-line\">" + esc(child) + "</span>, fees due " + dueNice + "."
+    : "Fees due " + dueNice + ", priced at the rate shown above.";
+
+  const vLabel = kind === "ahead" ? "Ahead" : kind === "covered" ? "Covered" : "Short";
+  const vBig = kind === "covered" ? "Covered" : (kind === "ahead" ? "+" : "-") + fmt(Math.abs(gapN));
+  const vText = kind === "ahead"
+    ? "Your basket covers the " + fmtUsd(fee) + " fee, with " + fmt(gapN) + " to spare at today\u2019s rate."
+    : kind === "covered"
+      ? "Your basket exactly covers the " + fmtUsd(fee) + " fee at today\u2019s rate."
+      : "Top up " + fmt(-gapN) + " to cover the " + fmtUsd(fee) + " fee. You have " + days + " days, so there is still time to close the gap.";
+  const pctFunded = fee > 0 ? (basketUsd / fee) * 100 : 0;
+  const ringC = 2 * Math.PI * 54;
+  const ringOff = ringC * (1 - Math.min(pctFunded, 100) / 100);
+  const months = days / 30.44;
+  const pace = kind === "short"
+    ? (months >= 1
+        ? "Pace to close it: about <strong>" + fmt(-gapN / months) + " a month</strong> for the next " + Math.floor(months) + " months, at today\u2019s rate."
+        : "Due soon: the full <strong>" + fmt(-gapN) + "</strong> top-up is needed now, at today\u2019s rate.")
+    : kind === "ahead"
+      ? "Buffer: <strong>" + Math.max(0, pctFunded - 100).toFixed(1) + "%</strong> above the fee. That buffer is what absorbs a currency move before " + dueNice + "."
+      : "Exactly funded today. Any currency move before " + dueNice + " changes the answer, so check again closer to the date.";
+  if (fee <= 0 || naira <= 0) {
+    document.getElementById("verdict").innerHTML =
+      "<div class=\"invalid\"><strong>Enter the fee and your amount.</strong><br>SchoolFees needs both numbers above zero to price the basket and answer covered, short, or ahead.</div>";
+    document.getElementById("bbLabel").textContent = "Your answer";
+    document.getElementById("bbValue").textContent = "Enter fee and amount";
+  } else {
+  document.getElementById("verdict").innerHTML =
+    "<div class=\"verdict " + kind + "\"><div class=\"verdict-grid\">" +
+      "<div class=\"ring-wrap\" aria-hidden=\"true\">" +
+        "<svg width=\"176\" height=\"176\" viewBox=\"0 0 132 132\">" +
+          "<circle cx=\"66\" cy=\"66\" r=\"54\" fill=\"none\" stroke=\"rgba(255,255,255,.22)\" stroke-width=\"13\"/>" +
+          "<circle cx=\"66\" cy=\"66\" r=\"54\" fill=\"none\" stroke=\"#c8f169\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-dasharray=\"" + ringC.toFixed(1) + "\" stroke-dashoffset=\"" + ringOff.toFixed(1) + "\"/>" +
+        "</svg>" +
+        "<div class=\"ring-centre\"><div class=\"ring-pct\">" + pctFunded.toFixed(0) + "%</div><div class=\"ring-cap\">of fee funded</div></div>" +
+      "</div>" +
+      "<div>" +
+        "<div class=\"v-top\"><span class=\"v-label\">" + vLabel + (DATA.source === "live" ? " - live prices" : " - sample prices") + "</span>" +
+        "<span class=\"v-days\">" + days + " days to " + dueNice + "</span></div>" +
+        "<div class=\"v-big\">" + vBig + "</div>" +
+        "<p class=\"v-text\">" + vText + "</p>" +
+        "<div class=\"pace\">" + pace + "</div>" +
+        "<div class=\"v-stats\">" +
+          "<div class=\"v-stat\"><small>Fee</small><strong>" + fmtUsd(fee) + "</strong></div>" +
+          "<div class=\"v-stat\"><small>Fee in " + home + " today</small><strong>" + fmt(fee * rate) + "</strong></div>" +
+          "<div class=\"v-stat\"><small>Your basket</small><strong>" + fmtUsd(basketUsd) + "</strong></div>" +
+          "<div class=\"v-stat\"><small>You put in</small><strong>" + fmt(naira) + "</strong></div>" +
+        "</div>" +
+      "</div>" +
+    "</div></div>";
+  document.getElementById("bbLabel").textContent = vLabel + " - " + pctFunded.toFixed(0) + "% funded";
+  document.getElementById("bbValue").textContent = vBig;
+  }
+
+  const donutC = 2 * Math.PI * 84;
+  let donutOff = 0;
+  const donutSegs = DATA.legs.map((leg, i) => {
+    if (!g.w[i]) return "";
+    const seg = donutC * g.w[i];
+    const s = "<circle class=\"donut-seg\" data-seg=\"" + i + "\" cx=\"110\" cy=\"110\" r=\"84\" fill=\"none\" stroke=\"" + LEG_STYLE[i].bg + "\" stroke-width=\"30\" stroke-dasharray=\"" + Math.max(seg - 3, 1).toFixed(1) + " " + (donutC - seg + 3).toFixed(1) + "\" stroke-dashoffset=\"" + (-donutOff).toFixed(1) + "\"/>";
+    donutOff += seg;
+    return s;
+  }).join("");
+  document.getElementById("donut").innerHTML =
+    "<div class=\"donut-wrap\" aria-hidden=\"true\"><svg width=\"220\" height=\"220\" viewBox=\"0 0 220 220\">" + donutSegs + "</svg>" +
+    "<div class=\"donut-centre\"><small>Your basket</small><strong>" + fmtUsd(basketUsd) + "</strong><span>" + fmt(naira) + " put in</span></div></div>" +
+    "<p style=\"color:var(--muted);line-height:1.55;margin:0\">" + g.name + " mix for " + days + " days to go. Hover or tap a row to find its slice.</p>";
+  document.getElementById("legs").innerHTML = DATA.legs.map((leg, i) => {
+    if (!g.w[i]) return "";
+    const n = naira * g.w[i], usd = rate > 0 ? n / rate : 0, units = leg.priceUsd > 0 ? usd / leg.priceUsd : 0;
+    const ch = leg.change24hPct;
+    const chHtml = (ch === null || ch === undefined || DATA.source !== "live") ? ""
+      : " <span class=\"change " + (ch >= 0 ? "up" : "down") + "\">" + (ch >= 0 ? "+" : "") + Number(ch).toFixed(2) + "% today</span>";
+    const st = LEG_STYLE[i] || LEG_STYLE[0];
+    return "<article class=\"leg-row\" data-row=\"" + i + "\" tabindex=\"0\">" +
+      "<span class=\"leg-dot\" style=\"background:" + st.bg + "\" aria-hidden=\"true\"></span>" +
+      "<div class=\"leg-main\"><h3>" + esc(cleanLabel(leg.label)) + " <span style=\"color:var(--muted);font-size:14px\">" + Math.round(g.w[i] * 100) + "%</span></h3>" +
+      "<div class=\"sym\">" + esc(leg.symbol) + " - " + st.note + " - price " + fmtUsd(leg.priceUsd) + chHtml + "</div></div>" +
+      "<div class=\"leg-side\"><div class=\"amt\">" + fmt(n) + "</div><div class=\"units\">" + (units >= 100 ? units.toFixed(2) : units.toFixed(4)) + " " + esc(leg.symbol) + " - " + fmtUsd(usd) + "</div></div>" +
+      "<div class=\"leg-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.round(g.w[i] * 100) + "%;background:" + st.bg + "\"></i></div>" +
+      "</article>";
+  }).join("");
+  document.querySelectorAll(".leg-row").forEach((row) => {
+    const hi = (on) => document.querySelectorAll(".donut-seg").forEach((s) => {
+      s.style.opacity = (!on || s.dataset.seg === row.dataset.row) ? "1" : "0.25";
+    });
+    row.addEventListener("mouseenter", () => hi(true));
+    row.addEventListener("mouseleave", () => hi(false));
+    row.addEventListener("focus", () => hi(true));
+    row.addEventListener("blur", () => hi(false));
+  });
+  const stages = [
+    ["Growth", "More than 6 months", "40% dollars, growth legs carry more."],
+    ["Balanced", "3 to 6 months", "55% dollars, risk steps down."],
+    ["Protect", "Under 3 months", "70% dollars, certainty first."],
+  ];
+  document.getElementById("stepper").innerHTML = stages.map((s) =>
+    "<div class=\"stage" + (s[0] === g.name ? " on" : "") + "\"><b>" + s[0] + (s[0] === g.name ? " - you are here" : "") + "</b><span>" + s[1] + ". " + s[2] + "</span></div>"
+  ).join("");
+
+  document.getElementById("glide").innerHTML =
+    "<div><strong>" + g.name + " plan.</strong> " + g.why + " Data by CoinGecko API.</div>";
+
+  const scenRates = home === "NGN"
+    ? [rate, 1500, 1600, 1800, 2000].filter((r, i, a) => a.indexOf(r) === i).sort((a, b) => a - b).map((r) => ({ r, label: r === rate ? null : "If rate reaches" }))
+    : [1, 1.1, 1.2, 1.35, 1.5].map((m) => ({ r: rate * m, label: m === 1 ? null : "If " + home + " weakens " + Math.round((m - 1) * 100) + "%" }));
+  document.getElementById("scen").innerHTML = scenRates.map(({ r, label }) => {
+    const gap = Math.round((basketUsd - fee) * r) || 0;
+    const isNow = !label;
+    return "<article class=\"card scen" + (isNow ? " now" : "") + "\">" +
+      "<small>" + (isNow ? (DATA.source === "live" ? "Rate today, live" : "Sample rate") : label) + "</small>" +
+      "<div class=\"r\">" + fmtRate(r) + "</div>" +
+      "<div class=\"row\"><span>Fee</span><b>" + fmt(fee * r) + "</b></div>" +
+      "<div class=\"row\"><span>Basket</span><b>" + fmt(basketUsd * r) + "</b></div>" +
+      "<div class=\"gap " + (gap >= 0 ? "gap-pos" : "gap-neg") + "\">" + (gap >= 0 ? "+" : "-") + fmt(Math.abs(gap)) + "</div>" +
+      "<div class=\"scen-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.min(100, Math.abs(gap) / 1000) + "%;background:" + (gap >= 0 ? "#0b7a43" : "#b42318") + "\"></i></div>" +
+      "</article>";
+  }).join("");
+}
+function setBanner() {
+  const banner = document.getElementById("banner");
+  const pill = document.getElementById("livePill");
+  const pillText = document.getElementById("livePillText");
+  if (DATA.source === "live") {
+    const when = DATA.fetchedAt ? new Date(DATA.fetchedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
+    banner.className = "banner live";
+    banner.innerHTML = "<strong>LIVE PRICES</strong> from CoinGecko API" + (when ? ", fetched " + when : "") + ". Rate " + fmtRate(rateNow()) + " per dollar. Data by CoinGecko API.";
+    pill.className = "pill live"; pillText.textContent = "LIVE";
+    document.getElementById("rateLabel").textContent = "Live rate today";
+    document.getElementById("rateSub").innerHTML = "USDC priced in " + CUR[home].name + ",<br>via CoinGecko API.";
+  } else {
+    banner.className = "banner sample";
+    banner.innerHTML = "<strong>SAMPLE PRICES, not live.</strong> The figures below use illustrative prices. Live prices load when this page is served with the price server. Data by CoinGecko API.";
+    pill.className = "pill sample"; pillText.textContent = "SAMPLE";
+    document.getElementById("rateLabel").textContent = "Sample rate";
+    document.getElementById("rateSub").innerHTML = "Sample prices only.<br>Data by CoinGecko API.";
+  }
+  document.getElementById("rateLine").textContent = (DATA.source === "live" ? "Live rate " : "Sample rate ") + fmtRate(rateNow()) + " per dollar, Data by CoinGecko API";
+  document.getElementById("rateBig").innerHTML = fmtRate(rateNow()) + " <span style=\"font-size:16px;font-weight:700\">per dollar</span>";
+  document.getElementById("homeLabel").textContent = "You have now, in " + CUR[home].name;
+}
+function rateNow() { return (DATA.rates && DATA.rates[home]) || DATA.ngnPerUsd; }
+function renderChips() {
+  document.getElementById("chips").innerHTML = CUR[home].chips.map((v, i) =>
+    "<button type=\"button\" class=\"chip\" data-set-naira=\"" + v + "\">" + CUR[home].chipLabels[i] + "</button>").join("");
+  document.querySelectorAll("[data-set-naira]").forEach((b) =>
+    b.addEventListener("click", () => { document.getElementById("naira").value = Number(b.dataset.setNaira).toLocaleString(CUR[home].locale); render(); }));
+}
+async function loadPrices() {
+  try {
+    const res = await fetch("/api/prices");
+    if (!res.ok) throw new Error("no api");
+    const data = await res.json();
+    if (data && Array.isArray(data.legs) && data.legs.length === 5) DATA = data;
+  } catch (e) { /* static host: keep labelled SAMPLE */ }
+  setBanner();
+  render();
+}
+["fee", "due", "naira", "child"].forEach((id) =>
+  document.getElementById(id).addEventListener("input", render));
+["fee", "naira"].forEach((id) => document.getElementById(id).addEventListener("blur", (e) => {
+  const v = Number(String(e.target.value).replace(/[^0-9.]/g, ""));
+  if (v > 0) e.target.value = v.toLocaleString("en-US");
+  render();
+}));
+document.getElementById("plan").addEventListener("submit", (e) => {
+  e.preventDefault();
+  render();
+  document.getElementById("verdict").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.getElementById("currency").addEventListener("change", (e) => {
+  const next = e.target.value;
+  const amt = Number(String(document.getElementById("naira").value).replace(/[^0-9.]/g, "")) || 0;
+  const oldRate = rateNow();
+  home = next;
+  const newRate = rateNow();
+  if (amt > 0 && oldRate > 0) {
+    const converted = amt / oldRate * newRate;
+    document.getElementById("naira").value = (converted >= 10000 ? Math.round(converted / 100) * 100 : Math.round(converted)).toLocaleString(CUR[home].locale);
+  }
+  renderChips(); setBanner(); render();
+});
+document.getElementById("bbBtn").addEventListener("click", () =>
+  document.getElementById("verdict").scrollIntoView({ behavior: "smooth", block: "start" }));
+renderChips();
+setBanner();
+render();
+loadPrices();
+</script>
+</body>
+</html>
