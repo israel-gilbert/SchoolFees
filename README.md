@@ -28,7 +28,7 @@ supported with live rates: NGN, USD, GBP, EUR, KES, GHS and ZAR.
 6. See currency scenarios, so a shortfall is visible early, not on
    the due date.
 
-No wallet is needed to try it. Type three numbers and get the answer.
+Type three numbers and get the answer, then connect Phantom or Solflare to hold the basket in your own wallet.
 
 ## The basket and the glidepath
 
@@ -97,15 +97,17 @@ banner. Sample figures are never presented as live.
 
 ## How Solana is used
 
-Each basket leg corresponds to a real SPL token on Solana, including
-USDC, tokenized gold, tokenized stocks, and BTC and SOL exposure.
-The current app is a read-only planning tool: it prices the basket
-and shows the verdict without a wallet.
+Each basket leg corresponds to a real SPL token on Solana: USDC,
+XAUt0 tokenized gold, cbBTC, NVDAx tokenized stock, and SOL.
+Connect Phantom or Solflare and SchoolFees reads real SOL and token
+balances from Solana mainnet, compares holdings with the basket
+target leg by leg, and shows the exact top-up still needed.
 
-Wallet connection and on-chain basket holding are not built yet, and
-no real money moves in this version. That is stated in the app, and
-it is the next build step, designed so families would hold their
-own basket self-custodially rather than through a bank or broker.
+Plans can be saved with a wallet-signed message, shared by link, and
+exported as a summary. Each basket leg has a Jupiter buy link with
+the pair and amount prepared. SchoolFees is self-custodial: it never
+holds funds or keys, and the user approves every swap in their own
+wallet.
 
 ## Run it locally
 
@@ -181,8 +183,9 @@ schoolfees/
 
 - This is not financial advice. Basket mixes are presets for
   planning, not personal recommendations.
-- Wallet connection and on-chain holding are not built yet. No real
-  money moves in this version.
+- SchoolFees never holds funds or keys. Swaps happen on Jupiter and
+  are approved by the user in their own wallet. Check the mint,
+  price and slippage before approving.
 - Tokenized stocks carry issuer and regulatory risk and may not be
   available in every country. Check local rules before using them.
 - Prices and exchange rates move both ways. Past performance does
