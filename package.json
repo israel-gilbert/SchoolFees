@@ -1,0 +1,22 @@
+{
+  "description": "SchoolFees - will my child's school fees be covered in Naira by the due date? Long Tail hackathon, Consumer Apps track. Data by CoinGecko API.",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.0.0"
+  },
+  "name": "schoolfees",
+  "private": true,
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx src/server.ts"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "tsx": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
