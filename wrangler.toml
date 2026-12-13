@@ -1,0 +1,8 @@
+# Cloudflare Pages config for SchoolFees.
+# Static page is served from web/. Pages Functions in functions/
+# handle /api/prices and /api/balance with the CoinGecko key held
+# in the host environment only. Set COINGECKO_API_KEY as an
+# encrypted variable in the Cloudflare dashboard, never here.
+name = "schoolfees"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "web"

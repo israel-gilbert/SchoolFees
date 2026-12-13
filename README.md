@@ -153,11 +153,30 @@ npm run typecheck
 
 ## Deploy
 
-Deploy as a Node server, not as a static site, so live prices work
-and the API key stays on the server. Set `COINGECKO_API_KEY` in the
-host environment variables. `railway.json` is included for Railway,
-with `npm start` and a health check on `/`. On static hosting the
-page still loads, but it will show labelled SAMPLE prices only.
+Recommended free host: Cloudflare Pages. The static page is served
+from `web/`, and Pages Functions in `functions/` handle
+`/api/prices` and `/api/balance`, so live prices work and the API
+key stays on the server. There is no server to sleep, so the demo
+answers straight away for every visitor.
+
+1. In Cloudflare, create a Pages project and connect this
+   repository, production branch `main`.
+2. Build settings: no build command, build output directory
+   `web`. `wrangler.toml` in the repository root already sets
+   this, and `web/_routes.json` sends only `/api/*` to Functions.
+3. In the Pages project settings, add `COINGECKO_API_KEY` as an
+   encrypted variable for Production. Add it yourself in the
+   dashboard. Never put a real key in code or in this repository.
+4. Deploy, then open the `*.pages.dev` address. The banner should
+   read LIVE, and `/api/prices` should return `"source": "live"`
+   with rates for NGN, USD, GBP, EUR, KES, GHS and ZAR. Without
+   the key, prices are clearly labelled SAMPLE.
+
+Any Node host also works: set `COINGECKO_API_KEY` in the host
+environment and run `npm start`, which serves the same page and
+API from `src/server.ts`. `railway.json` is included for Railway.
+On purely static hosting the page still loads, but it will show
+labelled SAMPLE prices only.
 
 ## Project layout
 
@@ -165,10 +184,15 @@ page still loads, but it will show labelled SAMPLE prices only.
 schoolfees/
   README.md            this file
   package.json         scripts: start, demo, typecheck
+  wrangler.toml        Cloudflare Pages config, output web/
   railway.json         Railway deploy config, npm start
   tsconfig.json        TypeScript config
   .env.example         placeholder only, copy to .env locally
   .gitignore           .env and build output are never committed
+  functions/
+    api/prices.js      Cloudflare Pages Function, /api/prices
+    api/balance.js     Cloudflare Pages Function, /api/balance
+    _lib/api.js        shared proxy logic, key server-side only
   src/
     server.ts          web server and /api/prices proxy, key server-side
     coingecko.ts       CoinGecko client, live rates, SAMPLE fallback
@@ -177,6 +201,7 @@ schoolfees/
     demo.ts            command line demo
   web/
     index.html         global web app, LIVE and SAMPLE states
+    _routes.json       only /api/* invokes Pages Functions
 ```
 
 ## Honest limits
