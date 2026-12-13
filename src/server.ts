@@ -85,16 +85,51 @@ async function prices(): Promise<PricesPayload> {
   return payload;
 }
 
+
+// Read-only wallet balances via Solana mainnet RPC. No keys, no signing,
+// no transactions. Address is validated as base58 before any RPC call.
+async function solanaRpc(method: string, params: unknown[]): Promise<any> {
+  const res = await fetch("https://api.mainnet-beta.solana.com", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+  });
+  if (!res.ok) throw new Error(`Solana RPC returned ${res.status}`);
+  const j: any = await res.json();
+  if (j.error) throw new Error(j.error.message ?? "Solana RPC error");
+  return j.result;
+}
+async function balancePayload(address: string) {
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)) throw new Error("Invalid Solana address");
+  const bal = await solanaRpc("getBalance", [address, { commitment: "confirmed" }]);
+  const tokens: Record<string, number> = {};
+  for (const prog of ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"]) {
+    try {
+      const r = await solanaRpc("getTokenAccountsByOwner", [address, { programId: prog }, { encoding: "jsonParsed", commitment: "confirmed" }]);
+      for (const a of r.value ?? []) {
+        const info = a.account.data.parsed.info;
+        tokens[info.mint] = (tokens[info.mint] ?? 0) + (info.tokenAmount.uiAmount ?? 0);
+      }
+    } catch { /* one token program failing should not hide the other */ }
+  }
+  return { address, sol: (bal.value ?? 0) / 1e9, tokens, fetchedAt: new Date().toISOString() };
+}
+
 const pagePath = new URL("../web/index.html", import.meta.url);
 const port = Number(process.env.PORT ?? "3000");
 
 createServer(async (req, res) => {
   try {
-    if (req.url === "/api/prices") {
+    const pathname = new URL(req.url ?? "/", "http://localhost").pathname;
+    if (pathname === "/api/balance") {
+      const payload = await balancePayload(new URL(req.url ?? "/", "http://localhost").searchParams.get("address") ?? "");
+      res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+      res.end(JSON.stringify(payload));
+    } else if (pathname === "/api/prices") {
       const payload = await prices();
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
       res.end(JSON.stringify(payload));
-    } else if (req.url === "/" || req.url === "/index.html") {
+    } else if (pathname === "/" || pathname === "/index.html") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       res.end(readFileSync(pagePath, "utf-8"));
     } else {
