@@ -138,7 +138,7 @@ createServer(async (req, res) => {
     }
   } catch (err) {
     // Honest failure: never fall back to sample while claiming live.
-    res.writeHead(502, { "content-type": "application/json" });
+    res.writeHead(err instanceof Error && err.message === "Invalid Solana address" ? 400 : 502, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: err instanceof Error ? err.message : "Price fetch failed" }));
   }
 }).listen(port, () => {

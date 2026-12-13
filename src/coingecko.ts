@@ -54,12 +54,15 @@ export async function fetchRates(): Promise<{ rates: Record<HomeCurrency, number
   const res = await fetch(url, { headers: { "x-cg-pro-api-key": key } });
   if (!res.ok) throw new Error(`CoinGecko /simple/price (rates) failed: ${res.status}`);
   const data = (await res.json()) as { "usd-coin": Record<string, number> };
+  const usdcUsd = data["usd-coin"].usd;
+  if (!usdcUsd || usdcUsd <= 0) throw new Error("CoinGecko returned no USD rate");
   const rates = {} as Record<HomeCurrency, number>;
   for (const c of HOME_CURRENCIES) {
     const v = data["usd-coin"][c.toLowerCase()];
     if (!v || v <= 0) throw new Error(`CoinGecko returned no ${c} rate`);
-    rates[c] = v;
+    rates[c] = v / usdcUsd;
   }
+  rates.USD = 1;
   return { rates, source: "live" };
 }
 
