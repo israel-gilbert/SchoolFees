@@ -1,214 +1,200 @@
-# SchoolFees - will my child's school fees be covered in Naira by the due date?
+# SchoolFees
 
-Long Tail hackathon (CoinGecko API x Superteam), **Consumer Apps** track.
-Build window Dec 1-15, 2026. Submit by Dec 15, 2026, 23:59 UTC.
+**Will school fees be covered on time?**
 
-## The idea in one line
+For families everywhere. School fees are often fixed in dollars, while
+you earn and save in your own currency. SchoolFees prices a
+fee-covering basket at live prices and answers in your home currency:
+**covered, short, or ahead, and by how much.**
 
-Fees are fixed in dollars. You earn and save in Naira. SchoolFees prices
-a fee-covering basket live and answers, in Naira: **covered, short, or
-ahead - and by how much?**
+Nigeria is featured first, with live Naira pricing. Home currencies
+supported with live rates: NGN, USD, GBP, EUR, KES, GHS and ZAR.
 
-## Why this, and why it is not Dollar Basket or a wallet viewer
+- Live demo: _to be added_
+- Repository: https://github.com/israel-gilbert/SchoolFees
+- Data by CoinGecko API
 
-Dollar Basket (the sister build in `../dollar-basket/`) starts from a
-goal and shows whether you are on track. SchoolFees is the core idea
-inside it, made into its own product:
+## How it works
 
-- **It prices a liability, not an asset.** No savings app prices what
-  you *owe* - a fee fixed in dollars, due on a date - against a basket.
-  No crypto app speaks in school fees. The question is not "what is my
-  money worth?" but "will it be enough on the day I have to pay?"
-- **It buys the stuff for them.** The parent enters fee (USD), due date,
-  and Naira now. The app shows *exactly* what that Naira buys, leg by
-  leg: how many units of USDC, tokenized gold, Bitcoin, tokenized stocks
-  and SOL, in Naira and in dollars, at live CoinGecko prices. That
-  allocation table is the core - the rest (verdict, scenarios, top-up)
-  is arithmetic on top of it.
-- **It de-risks as the date approaches (glidepath).** More than 6 months
-  out: USDC 40%, gold 20%, BTC 15%, tokenized stocks 15%, SOL 10%.
-  3-6 months: USDC 55%, gold 20%, BTC 10%, stocks 10%, SOL 5%.
-  Under 3 months: USDC 70%, gold 15%, BTC 5%, stocks 10%, SOL 0%.
-  The fee is fixed in dollars, so close to the date the basket must
-  mostly *be* dollars.
-- **It shows the Naira-move scenarios.** If the Naira falls to ₦1,600 or
-  ₦1,800, the fee in Naira rises - and so does the basket, because the
-  basket is dollar-denominated. The app shows the fee, the basket and
-  the gap at each rate, so the parent sees the shortfall *before*
-  September, not after.
-- **No wallet needed to try it.** Type three numbers, get the answer.
-  Wallet connect is a later step, not the front door.
+1. Enter the school fee in US dollars, for example $2,000.
+2. Enter the due date, for example 1 September 2027.
+3. Choose your home currency and enter what you have now, for example
+   2,800,000 NGN.
+4. See exactly what that amount buys, leg by leg, at live prices:
+   units, home-currency value and dollar value for each part of the
+   basket.
+5. See the verdict in your home currency: covered, short with the
+   exact top-up needed, or ahead with the buffer.
+6. See currency scenarios, so a shortfall is visible early, not on
+   the due date.
 
-## How CoinGecko API is used
+No wallet is needed to try it. Type three numbers and get the answer.
 
-Data by CoinGecko API. CoinGecko data is the core: without it there is
-no basket, no price, and no covered/short/ahead answer.
+## The basket and the glidepath
 
-| What the user sees | CoinGecko API call |
-|---|---|
-| Live price, 24h change for every basket leg | `GET /coins/markets?vs_currency=usd&ids=usd-coin,tether-gold,bitcoin,solana&price_change_percentage=24h,7d,30d` |
-| Live Naira per US dollar (USDC priced in NGN) | `GET /simple/price?ids=usd-coin&vs_currencies=ngn` |
-| Which tokenized stock, and its live price | `GET /coins/markets?vs_currency=usd&category=xstocks-ecosystem&order=market_cap_desc&per_page=1` - resolved at runtime, never hard-coded |
-| Basket value history (planned, 30/90 days) | `GET /coins/{id}/market_chart?vs_currency=usd&days=30` per leg |
-| Live price of a tokenized-stock leg on Solana | `GET /onchain/simple/networks/solana/token_price/{token_address}?include_24hr_price_change=true` |
+The basket is allocated across five legs: USDC, tokenized gold,
+Bitcoin, tokenized stocks and SOL. The mix de-risks as the due date
+approaches, because a fee fixed in dollars should mostly be held in
+dollars close to the date.
 
-Base URL (Analyst plan): `https://pro-api.coingecko.com/api/v3`,
-header `x-cg-pro-api-key: $COINGECKO_API_KEY`.
-All calls go through `src/coingecko.ts`. No price is invented: without
-a key the demo falls back to clearly labelled SAMPLE data (see
-`src/coingecko.ts` and `web/index.html` - sample figures are marked
-"SAMPLE, not live" and must never be presented as real).
+| Time to due date | USDC | Gold | BTC | Tokenized stocks | SOL |
+|---|---|---|---|---|---|
+| More than 6 months | 40% | 20% | 15% | 15% | 10% |
+| 3 to 6 months | 55% | 20% | 10% | 10% | 5% |
+| Under 3 months | 70% | 15% | 5% | 10% | 0% |
 
-Attribution: "Data by CoinGecko API" appears on every screen that shows
-CoinGecko data, including the demo.
+Scenarios re-value the fee and the basket if your home currency
+weakens. For NGN the app shows 1,500, 1,600, 1,800 and 2,000 NGN per
+dollar. For other home currencies it shows weakening stress tests at
+converted live rates.
 
-## How Solana is used
+## Worked example, illustrative only
 
-Each basket leg is a real SPL token on Solana (USDC, tokenized gold,
-tokenized stocks via xStocks-style SPL tokens, BTC/SOL exposure via
-Solana tokens). The demo is read-only and works without a wallet; the
-live version connects a Solana wallet (Phantom / Solflare) and the
-basket is held self-custodially by the user - the same self-custody
-principle as NairaCast. A centralised app could show the same prices;
-only Solana lets the user actually hold the basket without a bank or a
-broker. No real money moves in this core: it is a planning/allocation
-engine, devnet/sample first.
+Illustrative figures, not live prices. Fee $2,000 due 1 September
+2027, with 2,800,000 NGN available at an illustrative rate of 1,400
+NGN per dollar:
 
-## How it works (user flow)
+- The basket is worth $2,000, so the verdict is covered.
+- With 2,500,000 NGN instead, the basket is worth about $1,786, so
+  the verdict is short, with a top-up of 300,000 NGN at that rate.
 
-1. Enter the fee in US dollars, e.g. $2,000.
-2. Enter the due date, e.g. 2027-09-01.
-3. Enter the Naira you have now, e.g. ₦2,800,000.
-4. See exactly what it buys: units, Naira and dollars per leg, at live
-   prices, on the glidepath for your due date.
-5. See the verdict in Naira: COVERED, SHORT by ₦X (with the exact top-up),
-   or AHEAD by ₦X.
-6. See the Naira-move scenarios: fee vs basket at ₦1,500 / ₦1,600 /
-   ₦1,800 / ₦2,000 per dollar.
-7. Later: connect a wallet, hold the basket on Solana, get drift and
-   rebalance prompts as the date approaches.
-
-## Worked example (SAMPLE prices)
-
-Fee $2,000 due 2027-09-01, ₦2,800,000 now, SAMPLE rate ₦1,400 per dollar:
-
-- Basket is worth $2,000 exactly - COVERED at today's rate.
-- If the Naira falls to ₦1,600, the fee becomes ₦3,200,000 and the
-  basket becomes ₦3,200,000 - still covered, because the basket is
-  dollar-denominated. The gap in Naira grows only if the basket is
-  short in *dollars*, which is why the verdict is in both currencies.
-- With ₦2,500,000 instead: basket $1,785.71, SHORT by $214.29 -
-  top up ₦300,000 at today's rate.
+Live figures change with market prices and exchange rates. Always
+read the verdict from the live app, not from this example.
 
 ## Does the money earn in the basket?
 
-Not like a bank account - there is no fixed interest. The basket can
-grow, and it can fall:
+There is no fixed interest and no promised return. The basket can
+grow and it can fall:
 
-- **Stablecoins** hold ~$1 - the steady part, no growth.
-- **Tokenized stocks** rise (and pay small dividends) if the stocks rise.
-- **Gold** rises if gold rises in dollars.
-- **Bitcoin and SOL** can rise a lot - and fall a lot, which is why
-  they are a small part, and 0% close to the due date.
-- **The main "earn" for a Nigerian parent is protection:** when the
-  Naira falls against the dollar, the whole basket is worth more in
-  Naira, even if dollar prices stay flat. That is what covers the fee.
+- Stablecoins aim to hold a steady dollar value.
+- Tokenized stocks, gold, Bitcoin and SOL move with their markets,
+  up and down.
+- The main protection for many families is currency cover: if your
+  home currency weakens against the dollar, a dollar-denominated
+  basket is worth more in home-currency terms, which helps cover a
+  dollar fee.
 
-The app never promises a return. It shows covered / short / ahead every
-day, and says plainly that prices move both ways.
+SchoolFees shows covered, short or ahead each time you check, and
+says plainly that prices move both ways.
 
-## Project layout
+## How CoinGecko API is used
 
-```
-schoolfees/
-  README.md                  this file
-  SUBMISSION_CHECKLIST.md    what is needed before Dec 15, 23:59 UTC
-  package.json               TypeScript, no runtime deps for the CLI demo
-  src/
-    coingecko.ts             CoinGecko client (live + labelled SAMPLE fallback,
-                             live NGN rate, live xstocks resolver)
-    basket.ts                allocation, drift, rebalance maths (from Dollar Basket)
-    schoolfees.ts            the core: glidepath, planFee, verdict, scenarios
-    demo.ts                  CLI demo: fee + due date + Naira -> the plan
-  web/
-    index.html               interactive demo (SAMPLE data, clearly labelled)
-  .env.example               NO real keys - copy to .env and add your own
-  .gitignore                 .env is ignored; keys are never committed
-```
+Data by CoinGecko API. Live market data drives the product: without
+it there is no basket price and no verdict.
 
-## Run the CLI demo (no key needed - SAMPLE data)
+| What you see | CoinGecko API use |
+|---|---|
+| Live price and 24 hour change for each basket leg | Coin markets data in USD |
+| Live home-currency rates for NGN, USD, GBP, EUR, KES, GHS, ZAR | USDC priced in each home currency |
+| Tokenized stock leg and its live price | Resolved at runtime from the tokenized stocks category, never hard-coded |
+
+Attribution, "Data by CoinGecko API", appears on every screen that
+shows CoinGecko data.
+
+When no API key is configured, or the app is hosted as a static page,
+it falls back to clearly labelled SAMPLE prices and says so in the
+banner. Sample figures are never presented as live.
+
+## How Solana is used
+
+Each basket leg corresponds to a real SPL token on Solana, including
+USDC, tokenized gold, tokenized stocks, and BTC and SOL exposure.
+The current app is a read-only planning tool: it prices the basket
+and shows the verdict without a wallet.
+
+Wallet connection and on-chain basket holding are not built yet, and
+no real money moves in this version. That is stated in the app, and
+it is the next build step, designed so families would hold their
+own basket self-custodially rather than through a bank or broker.
+
+## Run it locally
+
+Requires Node.js 18 or later.
 
 ```bash
 npm install
-npm run demo -- --fee 2000 --due 2027-09-01 --naira 2800000
-npm run demo -- --fee 2000 --due 2027-09-01 --naira 2500000 --child "Ada - Year 9"
+cp .env.example .env
 ```
 
-With the real Analyst key (claimed Dec 5, 2026, emailed to
-israelgilbert06@gmail.com; never commit it):
+Add your own CoinGecko API key to `.env` as `COINGECKO_API_KEY`.
+The key is used on the server only. Never commit `.env`, and never
+put a real key in code, in the browser, or in this repository.
+
+Web app with live prices:
 
 ```bash
-cp .env.example .env   # then put your key in .env
+npm start
+# open http://localhost:3000
+```
+
+The server serves the page and proxies CoinGecko calls, so the key
+never reaches the browser. Prices are cached briefly to avoid
+unnecessary API calls.
+
+Command line demo, labelled SAMPLE data, no key needed:
+
+```bash
+npm run demo -- --fee 2000 --due 2027-09-01 --naira 2800000
+```
+
+Command line demo with live prices, key required in `.env`:
+
+```bash
 npm run demo -- --fee 2000 --due 2027-09-01 --naira 2800000 --live
 ```
 
-`--live` calls the CoinGecko Pro API. Without `--live`, the demo uses
-labelled SAMPLE data so it works anywhere.
-
-## Run the web demo
-
-Live prices in the browser, with the key kept on the server only:
+Type check:
 
 ```bash
-cp .env.example .env   # then put your key in .env
-npm start
-# open http://localhost:3000 - LIVE prices via the /api/prices proxy
+npm run typecheck
 ```
 
-`src/server.ts` serves the page and proxies CoinGecko calls
-server-side, so the key never reaches the browser or the repo.
-Prices are cached for 60 seconds. On a static host with no server
-(for example GitHub Pages), the same page falls back to clearly
-labelled SAMPLE prices and says so in the banner. Sample figures
-are never presented as live. To deploy live, use any Node host and
-set `COINGECKO_API_KEY` in the host environment, never in code.
+## Deploy
 
-Railway is prepped (`railway.json`, `npm start`, `PORT` from the
-host): create a service from the public repo, set
-`COINGECKO_API_KEY` (and `COINGECKO_BASE_URL` if needed) in the
-service variables, generate a public domain, then check `/` shows
-the LIVE banner and `/api/prices` returns `"source": "live"`.
-Static hosting on Railway Websites alone would only serve the
-labelled SAMPLE page, so deploy this as a server service, not a
-static website. Servers are billed for usage, static sites are free.
+Deploy as a Node server, not as a static site, so live prices work
+and the API key stays on the server. Set `COINGECKO_API_KEY` in the
+host environment variables. `railway.json` is included for Railway,
+with `npm start` and a health check on `/`. On static hosting the
+page still loads, but it will show labelled SAMPLE prices only.
 
-## What is real, and what is simulated
+## Project layout
 
-| Part | Status |
-|---|---|
-| Basket maths (allocation, glidepath, verdict, scenarios, drift) | Real, tested logic in `src/schoolfees.ts` + `src/basket.ts` |
-| CoinGecko client (endpoints, headers, parsing, live NGN rate, live xstocks) | Real - written against the documented Pro API |
-| Live prices | **Verified against the real Analyst key on Dec 5, 2026:** `npm run demo -- --fee 2000 --due 2027-09-01 --naira 2800000 --live` returned LIVE prices, live NGN rate ₦1,356.76 per USD (USDC priced in NGN via CoinGecko), and the tokenized-stock leg resolved live from the xstocks-ecosystem category to NVIDIA xStock (NVDAX). Verdict on that run: AHEAD by ₦86,480. |
-| Wallet connect / onchain basket holding | Not built - demo is read-only; this is the next build step |
-| Deployment, demo video, submission | Not done - see SUBMISSION_CHECKLIST.md |
+```text
+schoolfees/
+  README.md            this file
+  package.json         scripts: start, demo, typecheck
+  railway.json         Railway deploy config, npm start
+  tsconfig.json        TypeScript config
+  .env.example         placeholder only, copy to .env locally
+  .gitignore           .env and build output are never committed
+  src/
+    server.ts          web server and /api/prices proxy, key server-side
+    coingecko.ts       CoinGecko client, live rates, SAMPLE fallback
+    schoolfees.ts      glidepath, plan, verdict and scenarios
+    basket.ts          allocation maths
+    demo.ts            command line demo
+  web/
+    index.html         global web app, LIVE and SAMPLE states
+```
 
 ## Honest limits
 
-- This is not financial advice. Baskets are presets, not recommendations.
-- Tokenized stocks carry issuer and regulatory risk, and are not
-  available to US persons. The UI must keep that warning visible.
-- Past performance does not predict future returns; the basket can fall.
-- The Naira comparison is deliberately simple: the fee and the basket
-  are both re-valued at each scenario rate. It does not model inflation,
-  bank interest, conversion spreads, or fees - and the app says so.
-- No real money moves in the demo. Any live version must keep trades
-  small, user-approved, and clearly explained.
+- This is not financial advice. Basket mixes are presets for
+  planning, not personal recommendations.
+- Wallet connection and on-chain holding are not built yet. No real
+  money moves in this version.
+- Tokenized stocks carry issuer and regulatory risk and may not be
+  available in every country. Check local rules before using them.
+- Prices and exchange rates move both ways. Past performance does
+  not predict future returns, and the basket can fall in value.
+- Scenarios are deliberately simple. They re-value the fee and the
+  basket at each rate and do not model inflation, bank interest,
+  conversion spreads or fees.
+- Fee currency is currently US dollars, for dollar-billed schools.
+  Home currency is selectable from the supported live list above.
 
 ## Links
 
-- Long Tail hackathon: https://superteam.fun/earn/hackathon/long-tail
-- Builder Kit: https://faint-thicket-5vqq.here.now/
-- Analyst key claim (by Dec 12, 23:59 UTC): https://tally.so/r/4arjxO
+- Repository: https://github.com/israel-gilbert/SchoolFees
+- Live demo: _to be added_
 - CoinGecko API docs: https://docs.coingecko.com/
-- Dollar Basket (sister build): `../dollar-basket/`
-- NairaCast (sister build, Perps hackathon): `../nairacast/`

@@ -1,5 +1,5 @@
 {
-  "description": "SchoolFees - will my child's school fees be covered in Naira by the due date? Long Tail hackathon, Consumer Apps track. Data by CoinGecko API.",
+  "description": "SchoolFees - will school fees be covered on time? Live basket pricing for families everywhere. Data by CoinGecko API.",
   "devDependencies": {
     "@types/node": "^26.6.11",
     "typescript": "^5.0.0"
