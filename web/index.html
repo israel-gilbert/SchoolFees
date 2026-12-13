@@ -417,6 +417,152 @@ body.modal-open{overflow:hidden}
   .wallet-summary{align-items:flex-start}
 }
 @media(max-width:390px){.wm-acct-actions{grid-template-columns:1fr 1fr}.wm-balance{padding:14px}}
+
+/* v6 standard real fintech polish: Wise calculator, Revolut balance, Cash App action, PiggyVest goal */
+:root{--bg:#f4f6f3;--surface-2:#eef3ee;--surface-3:#e3ece4;--forest:#062e22;--forest2:#0b4a36;--ink:#0a1f18;--muted:#52665b;--line:rgba(6,46,34,.10);--shadow:0 2px 4px rgba(6,46,34,.08),0 16px 40px rgba(6,46,34,.13);--shadow-hero:0 24px 64px rgba(6,46,34,.28),0 4px 16px rgba(6,46,34,.18)}
+body{background:var(--bg);font-size:16.5px}
+html{scroll-padding-top:96px}
+section{padding:56px 0}
+.sec-head{margin-bottom:28px}
+.hero-band{background:radial-gradient(820px 460px at 88% -8%,rgba(200,241,105,.20),transparent 58%),linear-gradient(160deg,#04241a,#062e22 55%,#0b4a36);border-radius:0 0 40px 40px;padding-bottom:72px}
+.nav.dark{background:rgba(6,46,34,.82);box-shadow:0 12px 32px rgba(6,46,34,.22)}
+.trust,.trust-strip{display:none!important}
+.goal-preview{margin-top:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px 22px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.goal-preview small{display:block;color:#bfe3d2;font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:11.5px;margin-bottom:8px}
+.goal-preview .gp-big{font-size:34px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.goal-preview .gp-track{height:12px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;margin:16px 0 10px}
+.goal-preview .gp-track i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),#e8b84b);border-radius:999px;transition:width .6s ease}
+.goal-preview p{margin:0;color:#d7ecdf;line-height:1.55;font-size:14.5px}
+.plan{border-radius:32px;padding:30px;box-shadow:var(--shadow-hero);border-color:rgba(255,255,255,.65)}
+.calc-field{background:var(--surface-2);border-color:transparent;border-radius:20px;padding:16px 18px}
+.calc-field:focus-within{background:#fff;border-color:var(--forest2);box-shadow:inset 0 0 0 1px var(--forest2),0 0 0 4px rgba(200,241,105,.45)}
+.calc-field input{font-size:34px;font-weight:850}
+.connector::before,.connector::after{display:none}
+.connector{justify-content:center;padding:8px}
+.connector .swap{width:40px;height:40px;box-shadow:0 8px 20px rgba(6,46,34,.25);border:4px solid #fff;margin:-14px 0;z-index:2}
+.breakdown{background:var(--surface-2);border-radius:20px;padding:16px 18px;margin:18px 0 14px;display:grid;gap:9px;font-size:14.5px;color:var(--muted)}
+.breakdown div{display:flex;justify-content:space-between;gap:16px}
+.breakdown b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.breakdown .bd-total{border-top:1px solid var(--line);padding-top:10px;font-weight:800}
+.field-error{display:none;background:var(--amber-bg);border:1px solid #f2d492;color:#7c4a03;border-radius:14px;padding:12px 14px;line-height:1.5;font-size:14px}
+.field-error.show{display:block}
+.chip{background:var(--surface-2);border-color:transparent}
+.chip[aria-pressed="true"]{background:var(--forest);color:#fff}
+.cta{background:var(--lime);color:#163300;min-height:60px;font-size:17px;box-shadow:0 12px 28px rgba(140,200,60,.35)}
+.cta:hover{background:#d6ff7a;transform:translateY(-1px)}
+.card{border-radius:24px}
+.verdict{border-radius:32px;padding:36px;background:linear-gradient(150deg,#062e22,#0b4a36)!important}
+.verdict .v-progress{height:14px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:20px 0 8px}
+.verdict .v-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),#e8b84b);border-radius:999px;transition:width .6s ease}
+.v-stats{background:rgba(255,255,255,.08);border-radius:20px;padding:6px}
+.v-stat{background:transparent;border:0}
+.pace{background:var(--lime);color:#163300;border:0;font-weight:650}
+.pace strong{color:#163300}
+.alloc-grid{background:#fff;border:1px solid var(--line);border-radius:32px;padding:14px;box-shadow:0 1px 2px rgba(6,46,34,.06),0 4px 14px rgba(6,46,34,.06)}
+.donut-card{background:var(--forest);color:#fff;border:0;box-shadow:none}
+.donut-card p{color:#cfe6d8!important}
+.donut-centre small,.donut-centre span{color:#bfe3d2}
+.leg-row{background:#fff;border-radius:20px;padding:16px;grid-template-columns:48px 1fr auto}.leg-bar{grid-column:2/4}
+.leg-row:hover,.leg-row:focus-within,.leg-row.selected{background:var(--surface-2)}
+.leg-dot{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;box-shadow:0 6px 14px rgba(6,46,34,.16)}
+.leg-bar{background:var(--surface-3)}
+.scen.now{background:var(--forest);color:#fff;border-color:var(--forest)}
+.scen.now small,.scen.now .row{color:#cfe6d8}.scen.now .row b{color:#fff}
+.wallet-card{padding:26px}
+.btn{background:var(--surface-2);border-color:transparent;color:var(--forest)}
+.btn.primary{background:var(--forest);color:#fff}
+.hold-card{background:#fff}
+.wm-dialog{border-radius:32px;padding:28px}
+.wm-row{background:var(--surface-2);border-color:transparent;min-height:72px}
+.wm-row:hover{background:#fff;box-shadow:var(--shadow)}
+.toast{z-index:120}
+.bottom-bar{border-radius:999px}
+@media(max-width:700px){section{padding:40px 0}.plan{padding:22px 19px}.calc-field input{font-size:28px}.verdict{padding:26px 20px}.alloc-grid{padding:10px}}
+@media(max-width:430px){.pill{display:none}.brand{font-size:17px}.wallet-btn{font-size:13.5px;padding:9px 11px}}
+
+/* v6 portfolio progress */
+.progress-card{margin-top:16px;padding:28px}
+.progress-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}
+.progress-head h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+.progress-head p{color:var(--muted);line-height:1.6;margin:0;max-width:46em}
+.progress-hero{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;background:var(--forest);color:#fff;border-radius:24px;padding:26px}
+.progress-pct{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.progress-hero small{color:#bfe3d2;font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:11.5px}
+.progress-track{height:16px;background:rgba(255,255,255,.16);border-radius:999px;position:relative;margin:18px 0 10px}
+.progress-track i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),#e8b84b);border-radius:999px;transition:width .6s ease}
+.progress-track .tick{position:absolute;top:-4px;width:2px;height:24px;background:rgba(255,255,255,.55)}
+.milestones{display:flex;justify-content:space-between;color:#cfe6d8;font-size:12.5px;font-weight:750}
+.milestones b{color:var(--lime)}
+.progress-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.progress-stat{background:var(--surface-2);border-radius:20px;padding:17px}
+.progress-stat small{display:block;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-bottom:7px}
+.progress-stat strong{font-size:21px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.progress-stat span{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:5px}
+.progress-chart{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
+.progress-chart h4{margin:0 0 6px;font-size:17px}
+.progress-chart p{color:var(--muted);line-height:1.55;margin:0 0 14px;font-size:14px}
+@media(max-width:800px){.progress-hero{grid-template-columns:1fr}.progress-stats{grid-template-columns:1fr 1fr}.progress-head{flex-direction:column}}
+@media(max-width:430px){.progress-stats{grid-template-columns:1fr}.progress-pct{font-size:46px}}
+@media(max-width:620px){.leg-row{grid-template-columns:48px 1fr}.leg-side{grid-column:2}.leg-bar{grid-column:2}}
+
+/* v7 glassmorphism convert: Apple Liquid Glass, Wise calculator, Revolut depth */
+.hero-band{background:radial-gradient(560px 380px at 92% 18%,rgba(200,241,105,.34),transparent 62%),radial-gradient(520px 420px at 68% 88%,rgba(45,212,191,.28),transparent 64%),radial-gradient(420px 320px at 8% 96%,rgba(232,184,75,.16),transparent 60%),linear-gradient(160deg,#03231a,#062e22 52%,#0b4a36)}
+.plan{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(155deg,rgba(255,255,255,.20),rgba(255,255,255,.07) 42%,rgba(200,241,105,.10));border:1px solid rgba(255,255,255,.34);border-radius:36px;padding:32px;box-shadow:0 32px 80px rgba(0,0,0,.42),0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%)}
+.plan::before{content:"";position:absolute;inset:-40% -30% auto auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(200,241,105,.42),rgba(200,241,105,0) 68%);z-index:-1;pointer-events:none}
+.plan::after{content:"";position:absolute;left:-90px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.34),rgba(45,212,191,0) 68%);z-index:-1;pointer-events:none}
+.plan h2{color:#fff;font-size:26px}
+.plan .sub{color:#d9ece1}
+.plan .calc-field{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);border-radius:24px;padding:18px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -12px 24px rgba(0,0,0,.12),0 12px 28px rgba(0,0,0,.16);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.plan .calc-field:focus-within{background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.10));border-color:rgba(200,241,105,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 4px rgba(200,241,105,.22),0 16px 36px rgba(0,0,0,.22)}
+.plan .calc-field label{color:#cfe6d8}
+.plan .calc-field input{color:#fff;caret-color:var(--lime)}
+.plan .calc-field input::placeholder{color:rgba(255,255,255,.55)}
+.plan .cur-select{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%)}
+.plan .cur-select option{color:#0a1f18;background:#fff}
+.plan .cur-chip{background:var(--lime);color:#163300;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 16px rgba(200,241,105,.28)}
+.plan .connector{color:#eaffd8}
+.plan .connector span:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 14px;backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.plan .connector .swap{background:linear-gradient(150deg,#e4ffb0,var(--lime) 55%,#9edb4a);color:#163300;border:3px solid rgba(255,255,255,.75);box-shadow:0 10px 24px rgba(200,241,105,.38),inset 0 1px 0 #fff}
+.plan .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.32);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%)}
+.plan .chip:hover{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(200,241,105,.7)}
+.plan .chip[aria-pressed="true"]{background:var(--lime);color:#163300;border-color:rgba(255,255,255,.7)}
+.plan .global-note{color:#cfe6d8}
+.plan .field label{color:#fff}
+.plan .field .hint{color:#bfe3d2}
+.plan .field input[type=date],.plan .field input[type=text]{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);border-radius:20px;color:#fff;color-scheme:dark;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 10px 24px rgba(0,0,0,.14);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%)}
+.plan .field input::placeholder{color:rgba(255,255,255,.55)}
+.plan .field input:focus{border-color:rgba(200,241,105,.85);box-shadow:0 0 0 4px rgba(200,241,105,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+.plan .breakdown{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:24px;color:#d9ece1;box-shadow:inset 0 1px 0 rgba(255,255,255,.34);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}
+.plan .breakdown b{color:#fff}
+.plan .breakdown .bd-total{border-top-color:rgba(255,255,255,.22)}
+.plan .cta{background:linear-gradient(160deg,#eaffb8,var(--lime) 52%,#a8e063);color:#163300;box-shadow:0 16px 36px rgba(200,241,105,.36),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(22,51,0,.18)}
+.plan .cta:hover{background:linear-gradient(160deg,#f2ffc9,#d6ff7a 55%,#b5ec72)}
+.plan .micro{color:#cfe6d8}
+.plan :focus-visible{outline-color:var(--lime)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .plan{background:#0a3d2c}
+  .plan .calc-field,.plan .breakdown,.plan .field input[type=date],.plan .field input[type=text]{background:#0e4a37}
+}
+@media (prefers-reduced-transparency:reduce){
+  .plan{background:#0a3d2c;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .plan .calc-field,.plan .breakdown,.plan .chip,.plan .cur-select,.plan .field input[type=date],.plan .field input[type=text]{background:#0e4a37;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(max-width:700px){
+  .plan{border-radius:36px 36px 28px 28px;padding:30px 20px 24px}
+  .plan::before{width:260px;height:260px}
+  .plan .calc-field{border-radius:22px;padding:16px 18px}
+  .plan .calc-field input{font-size:30px}
+}
+
+/* v7 currency and basket logos */
+.cur-picker{display:inline-flex;align-items:center;gap:9px}
+.flag-tile{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:inline-grid;place-items:center;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.flag-tile svg{width:100%;height:100%;display:block}
+.plan .cur-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px}
+.plan .cur-chip .flag-tile{width:24px;height:24px;border-color:rgba(22,51,0,.25)}
+.leg-dot svg{width:30px;height:30px;display:block}
+.hold-dot{width:34px!important;height:34px!important;border-radius:11px!important;display:grid;place-items:center;flex:0 0 auto}
+.hold-dot svg{width:22px;height:22px;display:block}
 </style>
 </head>
 <body>
@@ -431,9 +577,9 @@ body.modal-open{overflow:hidden}
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#plan">Your plan</a>
+      <a href="#wallet">Wallet</a>
       <a href="#basket">The basket</a>
-      <a href="#scenarios">If currency moves</a>
-      <a href="#wallet">Wallet</a><a href="#how">How it works</a>
+      <a href="#scenarios">If currency moves</a><a href="#how">How it works</a>
       <button type="button" class="wallet-btn" id="navWalletBtn" aria-haspopup="dialog"><span id="navWalletLabel">Connect wallet</span></button><span class="pill sample" id="livePill"><span class="dot" aria-hidden="true"></span><span id="livePillText">LOADING</span></span>
     </nav>
   </div>
@@ -451,7 +597,7 @@ body.modal-open{overflow:hidden}
           <li>Live prices, your currency</li>
           <li>Exact top-up if you are short</li>
         </ul>
-        <div class="trust-strip" aria-label="Why families can trust the answer">
+        <div class="goal-preview" id="goalPreview" aria-live="polite"></div><div class="trust-strip" aria-label="Why families can trust the answer">
           <div><b>Live market data</b><span>Rates and basket prices from CoinGecko API.</span></div>
           <div><b>Global by design</b><span>Save in one currency, fees due in dollars.</span></div>
           <div><b>Your wallet, your money</b><span>Connect Phantom or Solflare. You approve every swap.</span></div>
@@ -473,7 +619,7 @@ body.modal-open{overflow:hidden}
         <div class="calc-stack">
           <div class="calc-field">
             <label for="naira"><span id="homeLabel">You have now, in Naira</span>
-              <select class="cur-select" id="currency" aria-label="Home currency">
+              <span class="cur-picker"><span class="flag-tile" id="homeFlag" role="img" aria-label="Nigeria flag"></span><select class="cur-select" id="currency" aria-label="Home currency">
                 <option value="NGN" selected>NGN &#8358;</option>
                 <option value="USD">USD $</option>
                 <option value="GBP">GBP &#163;</option>
@@ -481,12 +627,12 @@ body.modal-open{overflow:hidden}
                 <option value="KES">KES KSh</option>
                 <option value="GHS">GHS GH&#8373;</option>
                 <option value="ZAR">ZAR R</option>
-              </select></label>
-            <input id="naira" type="text" value="2,800,000" min="0" step="any" inputmode="numeric" aria-describedby="nairaHint">
+              </select></span></label>
+            <input id="naira" type="text" value="2,800,000" min="0" step="any" inputmode="decimal" aria-describedby="nairaHint">
           </div>
           <div class="connector"><span class="swap" aria-hidden="true">&#8645;</span><span id="rateLine">Rate loading, Data by CoinGecko API</span></div>
           <div class="calc-field">
-            <label for="fee">School fee due <span class="cur-chip">USD $</span></label>
+            <label for="fee">School fee due <span class="cur-chip"><span class="flag-tile" id="feeFlag" role="img" aria-label="United States flag"></span>USD $</span></label>
             <input id="fee" type="text" value="2,000" min="0" step="any" inputmode="decimal">
           </div>
         </div>
@@ -507,7 +653,7 @@ body.modal-open{overflow:hidden}
             <input id="child" type="text" placeholder="Ada, Year 9" autocomplete="off">
           </div>
         </div>
-        <button class="cta" type="submit">See if I am covered</button>
+        <div class="breakdown" id="breakdown" aria-live="polite"></div><p class="field-error" id="planError" role="alert"></p><button class="cta" type="submit">See if I am covered <span aria-hidden="true">&#8594;</span></button>
         <p class="micro">Your money stays in your wallet. SchoolFees never holds funds or keys, and you approve every swap yourself.</p>
       </form>
     </div>
@@ -572,6 +718,10 @@ body.modal-open{overflow:hidden}
         </article>
       </div>
     </div>
+    <article class="card progress-card" id="progressCard" aria-labelledby="progressTitle">
+      <div class="progress-head"><div><p class="sec-eyebrow">Portfolio tracking</p><h3 id="progressTitle">Progress to your fee goal</h3><p id="progressSub">Connect a wallet and refresh balances. SchoolFees saves a snapshot on this device each time, so you can watch coverage grow. No transactions, tracking only.</p></div><span class="net" id="progressUpdated">Not tracked yet</span></div>
+      <div id="progressBody"></div>
+    </article>
   </section>
   <section id="basket" aria-labelledby="basketTitle">
     <div class="wrap">
@@ -651,7 +801,25 @@ const CUR = {
   GHS: { name: "Ghana cedis", sym: "GH\u20B5", locale: "en-GH", chips: [12000,24000,33000,48000], chipLabels: ["GH\u20B512k","GH\u20B524k","GH\u20B533k","GH\u20B548k"] },
   ZAR: { name: "South African rand", sym: "R", locale: "en-ZA", chips: [18000,36000,49000,72000], chipLabels: ["R18k","R36k","R49k","R72k"] },
 };
-let home = "NGN";
+
+const FLAG_SVG = {
+NGN:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="12" height="36" fill="#008751"/><rect x="12" width="12" height="36" fill="#fff"/><rect x="24" width="12" height="36" fill="#008751"/></svg>',
+USD:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#fff"/><g fill="#b22234"><rect width="36" height="4"/><rect y="8" width="36" height="4"/><rect y="16" width="36" height="4"/><rect y="24" width="36" height="4"/><rect y="32" width="36" height="4"/></g><rect width="18" height="19" fill="#3c3b6e"/><g fill="#fff"><circle cx="4" cy="4" r="1.4"/><circle cx="9" cy="4" r="1.4"/><circle cx="14" cy="4" r="1.4"/><circle cx="6.5" cy="8.5" r="1.4"/><circle cx="11.5" cy="8.5" r="1.4"/><circle cx="4" cy="13" r="1.4"/><circle cx="9" cy="13" r="1.4"/><circle cx="14" cy="13" r="1.4"/></g></svg>',
+GBP:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#012169"/><path d="M0 0l36 36M36 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0l36 36M36 0L0 36" stroke="#c8102e" stroke-width="2.6"/><path d="M18 0v36M0 18h36" stroke="#fff" stroke-width="11"/><path d="M18 0v36M0 18h36" stroke="#c8102e" stroke-width="6.5"/></svg>',
+EUR:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#039"/><g fill="#fc0"><circle cx="18" cy="7" r="1.7"/><circle cx="23.5" cy="8.5" r="1.7"/><circle cx="27.5" cy="12.5" r="1.7"/><circle cx="29" cy="18" r="1.7"/><circle cx="27.5" cy="23.5" r="1.7"/><circle cx="23.5" cy="27.5" r="1.7"/><circle cx="18" cy="29" r="1.7"/><circle cx="12.5" cy="27.5" r="1.7"/><circle cx="8.5" cy="23.5" r="1.7"/><circle cx="7" cy="18" r="1.7"/><circle cx="8.5" cy="12.5" r="1.7"/><circle cx="12.5" cy="8.5" r="1.7"/></g></svg>',
+KES:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="11" fill="#111"/><rect y="11" width="36" height="3" fill="#fff"/><rect y="14" width="36" height="8" fill="#922529"/><rect y="22" width="36" height="3" fill="#fff"/><rect y="25" width="36" height="11" fill="#006600"/><ellipse cx="18" cy="18" rx="4.6" ry="9" fill="#922529" stroke="#fff" stroke-width="1.4"/><ellipse cx="18" cy="18" rx="1.8" ry="5.5" fill="#111"/></svg>',
+GHS:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="12" fill="#ce1126"/><rect y="12" width="36" height="12" fill="#fcd116"/><rect y="24" width="36" height="12" fill="#006b3f"/><path d="M18 12.8l1.7 3.7 4 .4-3 2.7.9 3.9-3.6-2.1-3.6 2.1.9-3.9-3-2.7 4-.4z" fill="#111"/></svg>',
+ZAR:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="18" fill="#e03c31"/><rect y="18" width="36" height="18" fill="#001489"/><path d="M0 3l13 12h23v6H13L0 33v-7l8-8-8-8z" fill="#fff"/><path d="M0 6.5L11.5 17H36v2H11.5L0 29.5V24l7-6-7-6z" fill="#007749"/><path d="M0 10l7.5 8L0 26z" fill="#ffb81c"/><path d="M0 12.6L5.4 18 0 23.4z" fill="#111"/></svg>'
+};
+const FLAG_NAME={NGN:"Nigeria flag",USD:"United States flag",GBP:"United Kingdom flag",EUR:"European Union flag",KES:"Kenya flag",GHS:"Ghana flag",ZAR:"South Africa flag"};
+const LEG_ICON=[
+'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff" opacity=".22"/><text x="16" y="22" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Arial">$</text></svg>',
+'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 21l3-8h8l3 8z" fill="#ffe08a"/><path d="M6 25h20l-2-4H8z" fill="#f5c542"/><text x="16" y="11" text-anchor="middle" font-size="8" font-weight="900" fill="#fff" font-family="Arial">Au</text></svg>',
+'<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="Arial">&#8383;</text></svg>',
+'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23l6-7 5 4 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 10h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="solG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00ffa3"/><stop offset="1" stop-color="#dc1fff"/></linearGradient></defs><g fill="url(#solG)"><path d="M9 8h16l-3 4H6z"/><path d="M6 14h16l3 4H9z"/><path d="M9 20h16l-3 4H6z"/></g></svg>'
+];
+let home = "NGN"; let canonicalUsd = null;
 const SAMPLE = { source: "sample", ngnPerUsd: 1400, rates: { NGN:1400, USD:1, GBP:0.79, EUR:0.92, KES:129, GHS:12.4, ZAR:18.1 }, legs: [
   { label: "USDC (stablecoin)", symbol: "USDC", priceUsd: 1, change24hPct: 0 },
   { label: "Tokenized gold (Tether Gold)", symbol: "XAUt", priceUsd: 4180, change24hPct: null },
@@ -672,26 +840,35 @@ function weights(days) {
   if (days > 90) return { w: [0.55, 0.20, 0.10, 0.10, 0.05], name: "Balanced", why: "3 to 6 months to go, so more than half sits in USDC while the rest still works." };
   return { w: [0.70, 0.15, 0.05, 0.10, 0.00], name: "Protect", why: "Under 3 months to go, so the basket mostly holds dollars. The fee is fixed in dollars, certainty matters more than growth now." };
 }
-const fmt = (n) => CUR[home].sym + Math.round(n).toLocaleString(CUR[home].locale);
-const fmtRate = (r) => CUR[home].sym + r.toLocaleString(CUR[home].locale, { minimumFractionDigits: r < 2 ? 4 : r < 30 ? 2 : 0, maximumFractionDigits: r < 2 ? 4 : r < 30 ? 2 : 0 });
+const MINOR={NGN:0,USD:2,GBP:2,EUR:2,KES:0,GHS:2,ZAR:2};
+const fmt = (n) => (n<0?"-":"") + CUR[home].sym + Math.abs(n).toLocaleString(CUR[home].locale,{minimumFractionDigits:MINOR[home],maximumFractionDigits:MINOR[home]});
+function parseAmount(v){const t=String(v).trim().replace(/\s/g,""); if(!/^(\d{1,3}(,\d{3})*|\d+)(\.\d{1,2})?$/.test(t)) return NaN; return Number(t.replace(/,/g,""));}
+function fmtUnits(u){if(!u)return "0"; if(u>=100)return u.toLocaleString("en-US",{maximumFractionDigits:2}); if(u>=1)return u.toFixed(4); return u.toPrecision(4);}
+const fmtRate = (r) => CUR[home].sym + r.toLocaleString(CUR[home].locale, { minimumFractionDigits: r < 2 ? 4 : 2, maximumFractionDigits: r < 2 ? 4 : 2 });
 const fmtUsd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function cleanLabel(label) {
   return label.replace(" (stablecoin)", "").replace(" (Tether Gold)", "").replace(" (Solana)", "");
 }
 function render() {
-  const fee = Math.max(0, Number(String(document.getElementById("fee").value).replace(/[^0-9.]/g, "")) || 0);
-  const due = document.getElementById("due").value || "2027-09-01";
-  const naira = Math.max(0, Number(String(document.getElementById("naira").value).replace(/[^0-9.]/g, "")) || 0); // home-currency amount
+  const fee = parseAmount(document.getElementById("fee").value);
+  const due = document.getElementById("due").value;
+  const naira = parseAmount(document.getElementById("naira").value);
   const child = document.getElementById("child").value.trim();
-  const days = Math.max(0, Math.round((new Date(due + "T00:00:00Z") - Date.now()) / 86400000));
-  const g = weights(days);
+  const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(due) ? new Date(due+"T12:00:00") : null;
+  const today = new Date(); today.setHours(12,0,0,0);
+  const days = dueDate && !isNaN(dueDate) ? Math.round((dueDate-today)/86400000) : NaN;
+  const planError = !(fee>0) ? "Enter a school fee above zero, using numbers only." : !(naira>0) ? "Enter the amount you have now, above zero, using numbers only." : (!dueDate||isNaN(dueDate)) ? "Choose a valid due date." : days<0 ? "That due date has passed. Choose a future date to plan ahead." : "";
+  window.__sfPlanError = planError;
+  const errBox=document.getElementById("planError"); if(errBox){errBox.textContent=planError;errBox.classList.toggle("show",!!planError);}
+  ["savePlan","sharePlan","exportPlan","reminderBtn"].forEach(id=>{const b=document.getElementById(id); if(b)b.disabled=!!planError;});
+  const g = weights(Math.max(0,days||0));
   const rate = (DATA.rates && DATA.rates[home]) || DATA.ngnPerUsd;
-  const basketUsd = rate > 0 ? naira / rate : 0;
-  const gapUsd = Math.round((basketUsd - fee) * 100) / 100 || 0;
-  const gapN = Math.round(gapUsd * rate) || 0;
-  const kind = gapUsd < 0 ? "short" : (Math.abs(gapUsd) < 0.01 ? "covered" : "ahead");
-  const dueNice = new Date(due + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const basketUsd = canonicalUsd!==null && isFinite(naira) && Math.abs(naira/rate-canonicalUsd)<0.02 ? canonicalUsd : (rate > 0 ? naira / rate : 0);
+  const gapUsd = basketUsd - fee;
+  const gapN = gapUsd * rate;
+  const kind = Math.abs(gapUsd) < 0.005 ? "covered" : (gapUsd < 0 ? "short" : "ahead");
+  const dueNice = dueDate && !isNaN(dueDate) ? dueDate.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) : "choose a date";
 
   document.getElementById("dueHint").textContent = dueNice;
   document.getElementById("forLine").innerHTML = child
@@ -709,18 +886,19 @@ function render() {
   const ringC = 2 * Math.PI * 54;
   const ringOff = ringC * (1 - Math.min(pctFunded, 100) / 100);
   const months = days / 30.44;
+  const payments = Math.max(1, Math.ceil(months));
   const pace = kind === "short"
-    ? (months >= 1
-        ? "Pace to close it: about <strong>" + fmt(-gapN / months) + " a month</strong> for the next " + Math.floor(months) + " months, at today\u2019s rate."
+    ? (days > 30
+        ? "Pace to close it: about <strong>" + fmt(-gapN / payments) + " a month</strong> for " + payments + (payments===1?" month":" months") + ", at today\u2019s rate."
         : "Due soon: the full <strong>" + fmt(-gapN) + "</strong> top-up is needed now, at today\u2019s rate.")
     : kind === "ahead"
       ? "Buffer: <strong>" + Math.max(0, pctFunded - 100).toFixed(1) + "%</strong> above the fee. That buffer is what absorbs a currency move before " + dueNice + "."
       : "Exactly funded today. Any currency move before " + dueNice + " changes the answer, so check again closer to the date.";
-  if (fee <= 0 || naira <= 0) {
+  if (planError) {
     document.getElementById("verdict").innerHTML =
-      "<div class=\"invalid\"><strong>Enter the fee and your amount.</strong><br>SchoolFees needs both numbers above zero to price the basket and answer covered, short, or ahead.</div>";
+      "<div class=\"invalid\"><strong>Check your plan.</strong><br>" + esc(planError) + "</div>";
     document.getElementById("bbLabel").textContent = "Your answer";
-    document.getElementById("bbValue").textContent = "Enter fee and amount";
+    document.getElementById("bbValue").textContent = "Check your plan";
   } else {
   document.getElementById("verdict").innerHTML =
     "<div class=\"verdict " + kind + "\"><div class=\"verdict-grid\">" +
@@ -729,13 +907,13 @@ function render() {
           "<circle cx=\"66\" cy=\"66\" r=\"54\" fill=\"none\" stroke=\"rgba(255,255,255,.22)\" stroke-width=\"13\"/>" +
           "<circle cx=\"66\" cy=\"66\" r=\"54\" fill=\"none\" stroke=\"#c8f169\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-dasharray=\"" + ringC.toFixed(1) + "\" stroke-dashoffset=\"" + ringOff.toFixed(1) + "\"/>" +
         "</svg>" +
-        "<div class=\"ring-centre\"><div class=\"ring-pct\">" + pctFunded.toFixed(0) + "%</div><div class=\"ring-cap\">of fee funded</div></div>" +
+        "<div class=\"ring-centre\"><div class=\"ring-pct\">" + pctFunded.toFixed(pctFunded>99&&pctFunded<101?1:0) + "%</div><div class=\"ring-cap\">of fee funded</div></div>" +
       "</div>" +
       "<div>" +
         "<div class=\"v-top\"><span class=\"v-label\">" + vLabel + (DATA.source === "live" ? " - live prices" : " - sample prices") + "</span>" +
         "<span class=\"v-days\">" + days + " days to " + dueNice + "</span></div>" +
         "<div class=\"v-big\">" + vBig + "</div>" +
-        "<p class=\"v-text\">" + vText + "</p>" +
+        "<p class=\"v-text\">" + vText + "</p><div class=\"v-progress\" aria-hidden=\"true\"><i style=\"width:" + Math.min(100,pctFunded) + "%\"></i></div>" +
         "<div class=\"pace\">" + pace + "</div>" +
         "<div class=\"v-stats\">" +
           "<div class=\"v-stat\"><small>Fee</small><strong>" + fmtUsd(fee) + "</strong></div>" +
@@ -749,6 +927,12 @@ function render() {
   document.getElementById("bbValue").textContent = vBig;
   }
 
+  const gp=document.getElementById("goalPreview");
+  if(gp) gp.innerHTML = planError ? "<small>Your goal</small><div class=\"gp-big\">Check your plan</div><p>"+esc(planError)+"</p>"
+    : "<small>"+esc(child||"School fees goal")+" - due "+dueNice+"</small><div class=\"gp-big\">"+pctFunded.toFixed(pctFunded>99&&pctFunded<101?1:0)+"% funded</div><div class=\"gp-track\"><i style=\"width:"+Math.min(100,pctFunded)+"%\"></i></div><p>"+(kind==="short"?"Top up "+fmt(-gapN)+" today, or about "+fmt(-gapN/Math.max(1,Math.ceil(months)))+" monthly.":kind==="ahead"?"Ahead by "+fmt(gapN)+" at today\u2019s rate.":"Covered at today\u2019s rate.")+"</p>";
+  const bd=document.getElementById("breakdown");
+  if(bd) bd.innerHTML = planError ? "<div><span>Breakdown</span><b>Waiting for a valid plan</b></div>"
+    : "<div><span>Rate</span><b>"+fmtRate(rate)+" per dollar</b></div><div><span>Basket buys today</span><b>"+fmtUsd(basketUsd)+"</b></div><div><span>Fee in "+home+"</span><b>"+fmt(fee*rate)+"</b></div><div class=\"bd-total\"><span>Coverage</span><b>"+pctFunded.toFixed(1)+"% - "+vLabel+"</b></div>";
   const donutC = 2 * Math.PI * 84;
   let donutOff = 0;
   const donutSegs = DATA.legs.map((leg, i) => {
@@ -770,10 +954,10 @@ function render() {
       : " <span class=\"change " + (ch >= 0 ? "up" : "down") + "\">" + (ch >= 0 ? "+" : "") + Number(ch).toFixed(2) + "% today</span>";
     const st = LEG_STYLE[i] || LEG_STYLE[0];
     return "<article class=\"leg-row\" data-row=\"" + i + "\" tabindex=\"0\">" +
-      "<span class=\"leg-dot\" style=\"background:" + st.bg + "\" aria-hidden=\"true\"></span>" +
+      "<span class=\"leg-dot\" style=\"background:" + st.bg + "\" role=\"img\" aria-label=\"" + esc(leg.symbol) + " logo\">" + (LEG_ICON[i]||st.short) + "</span>" +
       "<div class=\"leg-main\"><h3>" + esc(cleanLabel(leg.label)) + " <span style=\"color:var(--muted);font-size:14px\">" + Math.round(g.w[i] * 100) + "%</span></h3>" +
       "<div class=\"sym\">" + esc(leg.symbol) + " - " + st.note + " - price " + fmtUsd(leg.priceUsd) + chHtml + "</div></div>" +
-      "<div class=\"leg-side\"><div class=\"amt\">" + fmt(n) + "</div><div class=\"units\">" + (units >= 100 ? units.toFixed(2) : units.toFixed(4)) + " " + esc(leg.symbol) + " - " + fmtUsd(usd) + "</div></div>" +
+      "<div class=\"leg-side\"><div class=\"amt\">" + fmt(n) + "</div><div class=\"units\">" + fmtUnits(units) + " " + esc(leg.symbol) + " - " + fmtUsd(usd) + "</div></div>" +
       "<div class=\"leg-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.round(g.w[i] * 100) + "%;background:" + st.bg + "\"></i></div>" +
       "</article>";
   }).join("");
@@ -798,21 +982,20 @@ function render() {
   document.getElementById("glide").innerHTML =
     "<div><strong>" + g.name + " plan.</strong> " + g.why + " Data by CoinGecko API.</div>";
 
-  const scenRates = home === "NGN"
-    ? [rate, 1500, 1600, 1800, 2000].filter((r, i, a) => a.indexOf(r) === i).sort((a, b) => a - b).map((r) => ({ r, label: r === rate ? null : "If rate reaches" }))
-    : [1, 1.1, 1.2, 1.35, 1.5].map((m) => ({ r: rate * m, label: m === 1 ? null : "If " + home + " weakens " + Math.round((m - 1) * 100) + "%" }));
-  document.getElementById("scen").innerHTML = scenRates.map(({ r, label }) => {
-    const gap = Math.round((basketUsd - fee) * r) || 0;
-    const isNow = !label;
-    return "<article class=\"card scen" + (isNow ? " now" : "") + "\">" +
-      "<small>" + (isNow ? (DATA.source === "live" ? "Rate today, live" : "Sample rate") : label) + "</small>" +
-      "<div class=\"r\">" + fmtRate(r) + "</div>" +
-      "<div class=\"row\"><span>Fee</span><b>" + fmt(fee * r) + "</b></div>" +
-      "<div class=\"row\"><span>Basket</span><b>" + fmt(basketUsd * r) + "</b></div>" +
-      "<div class=\"gap " + (gap >= 0 ? "gap-pos" : "gap-neg") + "\">" + (gap >= 0 ? "+" : "-") + fmt(Math.abs(gap)) + "</div>" +
-      "<div class=\"scen-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.min(100, Math.abs(gap) / 1000) + "%;background:" + (gap >= 0 ? "#0b7a43" : "#b42318") + "\"></i></div>" +
-      "</article>";
-  }).join("");
+  const scenRates = home === "USD"
+    ? [{r:rate,label:null}]
+    : [1,1.1,1.2,1.35,1.5].map((m)=>({r:rate*m,label:m===1?null:"Rate up "+Math.round((m-1)*100)+"%"}));
+  document.getElementById("scen").innerHTML = scenRates.map(({r,label})=>{
+    const cashGap=naira-fee*r, basketGap=(basketUsd-fee)*r, isNow=!label;
+    const barPct=fee*r>0?Math.min(100,Math.abs(cashGap)/(fee*r)*100):0;
+    return "<article class=\"card scen"+(isNow?" now":"")+"\"><small>"+(isNow?(DATA.source==="live"?"Rate today, live":"Sample rate"):label)+"</small>"+
+      "<div class=\"r\">"+fmtRate(r)+"</div>"+
+      "<div class=\"row\"><span>Fee then</span><b>"+fmt(fee*r)+"</b></div>"+
+      "<div class=\"row\"><span>If not bought yet</span><b>"+(cashGap>=0?"+":"-")+fmt(Math.abs(cashGap))+"</b></div>"+
+      "<div class=\"row\"><span>If basket bought</span><b>"+(basketGap>=0?"+":"-")+fmt(Math.abs(basketGap))+"</b></div>"+
+      "<div class=\"gap "+(cashGap>=0?"gap-pos":"gap-neg")+"\">"+(cashGap>=0?"Cash covers it":"Cash short by "+fmt(-cashGap))+"</div>"+
+      "<div class=\"scen-bar\" aria-hidden=\"true\"><i style=\"width:"+barPct+"%;background:"+(cashGap>=0?"#0b7a43":"#b42318")+"\"></i></div></article>";
+  }).join("") + (home==="USD" ? "<article class=\"card scen\"><small>Home currency is USD</small><div class=\"r\">No FX move</div><p style=\"color:var(--muted);line-height:1.55\">Your fee and savings are both in dollars, so the risk is basket price movement, not exchange rate movement.</p></article>" : "");
   if(window.__sfWalletReady) renderWallet();
 }
 function setBanner() {
@@ -822,10 +1005,10 @@ function setBanner() {
   if (DATA.source === "live") {
     const when = DATA.fetchedAt ? new Date(DATA.fetchedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
     banner.className = "banner live";
-    banner.innerHTML = "<strong>LIVE PRICES</strong> from CoinGecko API" + (when ? ", fetched " + when : "") + ". Rate " + fmtRate(rateNow()) + " per dollar. Data by CoinGecko API.";
+    banner.innerHTML = "<strong>LIVE PRICES</strong> from CoinGecko API" + (when ? ", fetched " + when : "") + ". One snapshot for every section. Rate " + fmtRate(rateNow()) + " per dollar. Data by CoinGecko API.";
     pill.className = "pill live"; pillText.textContent = "LIVE";
     document.getElementById("rateLabel").textContent = "Live rate today";
-    document.getElementById("rateSub").innerHTML = "USDC priced in " + CUR[home].name + ",<br>via CoinGecko API.";
+    document.getElementById("rateSub").innerHTML = "USD rate in " + CUR[home].name + ",<br>via CoinGecko API.";
   } else {
     banner.className = "banner sample";
     banner.innerHTML = "<strong>SAMPLE PRICES, not live.</strong> The figures below use illustrative prices. Live prices load when this page is served with the price server. Data by CoinGecko API.";
@@ -835,30 +1018,51 @@ function setBanner() {
   }
   document.getElementById("rateLine").textContent = (DATA.source === "live" ? "Live rate " : "Sample rate ") + fmtRate(rateNow()) + " per dollar, Data by CoinGecko API";
   document.getElementById("rateBig").innerHTML = fmtRate(rateNow()) + " <span style=\"font-size:16px;font-weight:700\">per dollar</span>";
-  document.getElementById("homeLabel").textContent = "You have now, in " + CUR[home].name;
+  document.getElementById("homeLabel").textContent = "You have now, in " + CUR[home].name; const hf=document.getElementById("homeFlag"); if(hf){hf.innerHTML=FLAG_SVG[home];hf.setAttribute("aria-label",FLAG_NAME[home]);hf.title=FLAG_NAME[home];} const ff=document.getElementById("feeFlag"); if(ff&&!ff.innerHTML) ff.innerHTML=FLAG_SVG.USD;
 }
 function rateNow() { return (DATA.rates && DATA.rates[home]) || DATA.ngnPerUsd; }
 function renderChips() {
-  document.getElementById("chips").innerHTML = CUR[home].chips.map((v, i) =>
-    "<button type=\"button\" class=\"chip\" data-set-naira=\"" + v + "\">" + CUR[home].chipLabels[i] + "</button>").join("");
-  document.querySelectorAll("[data-set-naira]").forEach((b) =>
-    b.addEventListener("click", () => { document.getElementById("naira").value = Number(b.dataset.setNaira).toLocaleString(CUR[home].locale); render(); }));
+  const targets=[750,1500,2500,4000];
+  const amt=parseAmount(document.getElementById("naira").value);
+  document.getElementById("chips").innerHTML = targets.map((usd)=>{
+    const v=usd*rateNow();
+    const label=CUR[home].sym+(v>=1000000?(v/1000000).toFixed(1).replace(/\.0$/,"")+"m":v>=1000?Math.round(v/1000)+"k":Math.round(v));
+    const sel=isFinite(amt)&&Math.abs(amt-v)<Math.max(1,v*0.001);
+    return "<button type=\"button\" class=\"chip\" aria-pressed=\""+sel+"\" data-set-naira=\""+v+"\">"+label+"</button>";
+  }).join("");
+  document.querySelectorAll("[data-set-naira]").forEach((b)=>
+    b.addEventListener("click",()=>{document.getElementById("naira").value=Number(b.dataset.setNaira).toLocaleString(CUR[home].locale,{minimumFractionDigits:MINOR[home],maximumFractionDigits:MINOR[home]});render();renderChips();}));
 }
+function validPayload(d){
+  if(!d||!["live","sample"].includes(d.source)||!Array.isArray(d.legs)||d.legs.length!==5||!d.rates)return false;
+  if(!d.legs.every(l=>l&&isFinite(l.priceUsd)&&l.priceUsd>0&&l.symbol))return false;
+  return Object.keys(CUR).every(c=>isFinite(d.rates[c])&&d.rates[c]>0);
+}
+function normalizeRates(d){
+  // API rates are USDC priced in each currency. Divide by USDC in USD
+  // so every rate is true home currency per 1 USD, USD exactly 1.
+  const usd=d.rates.USD;
+  if(usd>0&&Math.abs(usd-1)>0.000001){Object.keys(d.rates).forEach(c=>d.rates[c]=d.rates[c]/usd);d.ngnPerUsd=d.rates.NGN;}
+  d.rates.USD=1;
+  return d;
+}
+let priceTimer=null;
 async function loadPrices() {
   try {
-    const res = await fetch("/api/prices");
+    const res = await fetch("/api/prices",{cache:"no-store"});
     if (!res.ok) throw new Error("no api");
     const data = await res.json();
-    if (data && Array.isArray(data.legs) && data.legs.length === 5) DATA = data;
-  } catch (e) { /* static host: keep labelled SAMPLE */ }
-  setBanner();
-  render();
+    if (!validPayload(data)) throw new Error("bad payload");
+    DATA = normalizeRates(data);
+  } catch (e) { if(DATA.source!=="live") DATA=SAMPLE; }
+  setBanner(); renderChips(); render();
+  clearTimeout(priceTimer); priceTimer=setTimeout(loadPrices,60000);
 }
 ["fee", "due", "naira", "child"].forEach((id) =>
-  document.getElementById(id).addEventListener("input", render));
+  document.getElementById(id).addEventListener("input", ()=>{if(id==="naira")canonicalUsd=null;render();renderChips();}));
 ["fee", "naira"].forEach((id) => document.getElementById(id).addEventListener("blur", (e) => {
-  const v = Number(String(e.target.value).replace(/[^0-9.]/g, ""));
-  if (v > 0) e.target.value = v.toLocaleString("en-US");
+  const v = parseAmount(e.target.value);
+  if (v > 0) e.target.value = v.toLocaleString("en-US",{minimumFractionDigits:id==="naira"?MINOR[home]:0,maximumFractionDigits:2});
   render();
 }));
 document.getElementById("plan").addEventListener("submit", (e) => {
@@ -868,18 +1072,19 @@ document.getElementById("plan").addEventListener("submit", (e) => {
 });
 document.getElementById("currency").addEventListener("change", (e) => {
   const next = e.target.value;
-  const amt = Number(String(document.getElementById("naira").value).replace(/[^0-9.]/g, "")) || 0;
+  const amt = parseAmount(document.getElementById("naira").value) || 0;
   const oldRate = rateNow();
   home = next;
   const newRate = rateNow();
   if (amt > 0 && oldRate > 0) {
-    const converted = amt / oldRate * newRate;
-    document.getElementById("naira").value = (converted >= 10000 ? Math.round(converted / 100) * 100 : Math.round(converted)).toLocaleString(CUR[home].locale);
+    canonicalUsd = amt / oldRate; const converted = canonicalUsd * newRate;
+    document.getElementById("naira").value = converted.toLocaleString(CUR[home].locale,{minimumFractionDigits:MINOR[home],maximumFractionDigits:MINOR[home]});
   }
   renderChips(); setBanner(); render();
 });
 document.getElementById("bbBtn").addEventListener("click", () =>
-  document.getElementById("verdict").scrollIntoView({ behavior: "smooth", block: "start" }));
+  document.getElementById("verdict").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+new IntersectionObserver((es)=>{document.getElementById("bottomBar").style.display=es[0].isIntersecting?"none":"";},{threshold:.25}).observe(document.getElementById("verdict"));
 
 // v4 wallet product. Self-custodial: read-only RPC balances, signed
 // message to save a plan, Jupiter links the user approves in wallet.
@@ -892,7 +1097,7 @@ const MINTS=[
 ];
 const USDC_MINT=MINTS[0].mint, SOL_MINT=MINTS[4].mint;
 let wallet={provider:null,name:"",address:"",sol:null,tokens:{},error:""};
-let walletView="list", connectingName="", connectError="", lastTrigger=null;
+let walletView="list", connectingName="", connectError="", lastTrigger=null, balanceSeq=0, modalTimer=null;
 // Official wallet marks, shown only to identify the wallet the user picks.
 // Phantom icon: Phantom developer docs, Logos and assets.
 // Solflare icon: official app icon from solflare.com.
@@ -909,6 +1114,11 @@ function identStyle(address){
   const a=h%360, b=(a+70+(h>>8)%90)%360, c=(a+160+(h>>16)%90)%360;
   return "background:radial-gradient(circle at 28% 24%,hsl("+b+",82%,68%),transparent 62%),radial-gradient(circle at 78% 82%,hsl("+c+",76%,52%),transparent 64%),linear-gradient(135deg,hsl("+a+",70%,46%),hsl("+b+",72%,34%))";
 }
+function allocatedHeldUsd(){
+  const p=planState(); let held=0;
+  DATA.legs.forEach((leg,i)=>{if(!p.g.w[i])return;let u=wallet.tokens[MINTS[i].mint]||0;if(i===4)u+=(wallet.sol||0);held+=Math.min(u*(leg.priceUsd||0),p.basketUsd*p.g.w[i]);});
+  return held;
+}
 function basketHeldUsd(){
   const p=planState(); let held=0;
   DATA.legs.forEach((leg,i)=>{ if(!p.g.w[i])return; let u=wallet.tokens[MINTS[i].mint]||0; if(i===4)u+=(wallet.sol||0); held+=u*(leg.priceUsd||0); });
@@ -922,13 +1132,14 @@ function getProvider(name){
   return window.solflare||null;
 }
 function planState(){
-  const fee=Math.max(0,Number(String(document.getElementById("fee").value).replace(/[^0-9.]/g,""))||0);
-  const amt=Math.max(0,Number(String(document.getElementById("naira").value).replace(/[^0-9.]/g,""))||0);
-  const due=document.getElementById("due").value||"2027-09-01";
+  const fee=parseAmount(document.getElementById("fee").value)||0;
+  const amt=parseAmount(document.getElementById("naira").value)||0;
+  const due=document.getElementById("due").value||"";
   const child=document.getElementById("child").value.trim();
-  const days=Math.max(0,Math.round((new Date(due+"T00:00:00Z")-Date.now())/86400000));
-  const rate=rateNow(), basketUsd=rate>0?amt/rate:0, g=weights(days);
-  return {fee,amt,due,child,days,rate,basketUsd,g,home};
+  const dd=new Date(due+"T12:00:00"), tt=new Date(); tt.setHours(12,0,0,0);
+  const days=isNaN(dd)?0:Math.round((dd-tt)/86400000);
+  const rate=rateNow(), basketUsd=canonicalUsd!==null&&Math.abs(amt/rate-canonicalUsd)<0.02?canonicalUsd:(rate>0?amt/rate:0);
+  return {fee,amt,due,child,days,rate,basketUsd,g:weights(Math.max(0,days)),home,valid:!window.__sfPlanError};
 }
 function jupiterUrl(i,usd){
   const leg=DATA.legs[i], m=MINTS[i];
@@ -937,6 +1148,71 @@ function jupiterUrl(i,usd){
   }
   if(i===0) return "https://jup.ag/swap/"+SOL_MINT+"-"+USDC_MINT+"?inAmount="+(usd>0?(usd/Math.max(DATA.legs[4].priceUsd,1)).toFixed(4):"");
   return "https://jup.ag/swap/"+USDC_MINT+"-"+m.mint+"?inAmount="+usd.toFixed(2);
+}
+
+// Portfolio tracking: snapshots on this device per wallet address.
+// Tracking only, no transactions. A snapshot is added when balances
+// refresh, at most one point per 5 minutes, capped at 90 points.
+function snapshotKey(){return "schoolfees.snapshots."+(wallet.address||"guest");}
+function loadSnapshots(){try{const v=JSON.parse(localStorage.getItem(snapshotKey())||"[]");return Array.isArray(v)?v.filter(x=>x&&isFinite(x.t)&&isFinite(x.heldUsd)&&isFinite(x.pct)):[];}catch(e){return[];}}
+function recordSnapshot(){
+  if(!wallet.address||wallet.sol===null)return;
+  const p=planState(); if(!(p.fee>0))return;
+  const held=allocatedHeldUsd();
+  const point={t:Date.now(),heldUsd:held,fee:p.fee,pct:held/p.fee*100,basketUsd:p.basketUsd,home:p.home,rate:p.rate};
+  let snaps=loadSnapshots();
+  const last=snaps[snaps.length-1];
+  if(last&&point.t-last.t<5*60*1000)snaps[snaps.length-1]=point; else snaps.push(point);
+  snaps=snaps.slice(-90);
+  try{localStorage.setItem(snapshotKey(),JSON.stringify(snaps));}catch(e){}
+}
+function renderProgress(){
+  const body=document.getElementById("progressBody"); if(!body)return;
+  const p=planState();
+  const snaps=wallet.address?loadSnapshots():[];
+  const held=wallet.address?allocatedHeldUsd():0;
+  const pct=p.fee>0?held/p.fee*100:0;
+  const updated=document.getElementById("progressUpdated");
+  if(updated)updated.textContent=snaps.length?"Last updated "+new Date(snaps[snaps.length-1].t).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"Not tracked yet";
+  if(!wallet.address){
+    body.innerHTML='<div class="progress-hero"><div><small>Fee goal</small><div class="progress-pct">'+fmtUsd(p.fee)+'</div></div><div><p style="color:#d7ecdf;line-height:1.6;margin:0">Connect Phantom or Solflare above. Your real holdings become the starting point, then every refresh adds a snapshot here so progress, milestones and pace are visible over time.</p><div class="progress-track"><i style="width:0%"></i><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div><div class="milestones"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100% covered</span></div></div></div>';
+    return;
+  }
+  const first=snaps[0], last=snaps[snaps.length-1];
+  const change=first&&last?last.heldUsd-first.heldUsd:0;
+  const daysTracked=first&&last?Math.max(0,(last.t-first.t)/86400000):0;
+  const actualMonthly=daysTracked>=1?change/daysTracked*30.44:null;
+  const gapUsd=Math.max(0,p.fee-held);
+  const monthsLeft=Math.max(0,p.days/30.44);
+  const requiredMonthly=monthsLeft>=1?gapUsd/monthsLeft:gapUsd;
+  const onPace=gapUsd<=0||(actualMonthly!==null&&actualMonthly>=requiredMonthly);
+  const milestones=[25,50,75,100].map(m=>'<span>'+(pct>=m?'<b>&#10003; '+m+'%</b>':m+'%')+'</span>').join("");
+  let chart="";
+  if(snaps.length>=2){
+    const w=720,h=190,pad=18;
+    const maxPct=Math.min(100,Math.max(25,...snaps.map(x=>x.pct))*1.35);
+    const t0=snaps[0].t,t1=snaps[snaps.length-1].t||t0+1;
+    const pts=snaps.map(x=>[pad+(x.t-t0)/Math.max(1,t1-t0)*(w-pad*2),h-pad-(x.pct/maxPct)*(h-pad*2)]);
+    const line=pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
+    const area=pad+","+(h-pad)+" "+line+" "+(w-pad)+","+(h-pad);
+    chart='<div class="progress-chart"><h4>Coverage over time</h4><p>'+snaps.length+' snapshots on this device. Percent of the '+fmtUsd(p.fee)+' fee held in basket legs.</p>'+
+      '<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="Coverage trend chart, currently '+pct.toFixed(1)+' percent funded">'+
+      '<polygon points="'+area+'" fill="rgba(200,241,105,.35)"/><polyline points="'+line+'" fill="none" stroke="#0b4a36" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+      pts.map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4.5" fill="#0b4a36"/>').join("")+'</svg></div>';
+  }else{
+    chart='<div class="progress-chart"><h4>Coverage over time</h4><p>First snapshot saved. Refresh balances after your next top-up and the trend chart will draw itself here, with milestones at 25, 50, 75 and 100 percent.</p></div>';
+  }
+  body.innerHTML=
+    '<div class="progress-hero"><div><small>Held toward fee</small><div class="progress-pct">'+pct.toFixed(1)+'%</div><p style="color:#d7ecdf;margin:10px 0 0">'+fmtUsd(held)+' of '+fmtUsd(p.fee)+'</p></div>'+
+    '<div><div class="progress-track"><i style="width:'+Math.min(100,pct)+'%"></i><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div>'+
+    '<div class="milestones"><span>0%</span>'+milestones+'</div>'+
+    '<p style="color:#d7ecdf;line-height:1.6;margin:16px 0 0">'+(gapUsd<=0?"Fee goal reached in basket holdings. Keep checking as prices move.":"Still to hold: "+fmtUsd(gapUsd)+", about "+fmt(gapUsd*p.rate)+" at today\u2019s rate.")+'</p></div></div>'+
+    '<div class="progress-stats">'+
+      '<div class="progress-stat"><small>Basket held</small><strong>'+fmtUsd(held)+'</strong><span>Counted toward basket target, excess in one leg does not hide shortfalls in others</span></div>'+
+      '<div class="progress-stat"><small>Change tracked</small><strong>'+(change>=0?"+":"-")+fmtUsd(Math.abs(change))+'</strong><span>'+(snaps.length>1?"Since "+new Date(first.t).toLocaleDateString([],{day:"numeric",month:"short"}):"From your first snapshot")+'</span></div>'+
+      '<div class="progress-stat"><small>Your actual pace</small><strong>'+(actualMonthly===null?"Tracking":fmtUsd(actualMonthly)+"/mo")+'</strong><span>'+(actualMonthly===null?"Needs a day of snapshots":"Average change per month")+'</span></div>'+
+      '<div class="progress-stat"><small>Pace needed</small><strong>'+fmtUsd(requiredMonthly)+'/mo</strong><span>'+(gapUsd<=0?"Goal reached":onPace?"On pace at your current rate":"Below pace, top up sooner")+'</span></div>'+
+    '</div>'+chart;
 }
 function renderWallet(){
   const st=document.getElementById("walletStatus"), btn=document.getElementById("navWalletBtn");
@@ -972,7 +1248,7 @@ function renderWallet(){
       ? "<strong>Wallet found in this browser.</strong> Tap Connect wallet and choose it. You will approve the connection inside your wallet."
       : "<strong>No Solana wallet detected in this browser.</strong> Install Phantom or Solflare from its official site, or on your phone open this page inside your wallet app browser.";
   }
-  renderHoldings(); renderBuyList(); renderSavedPlans();
+  renderHoldings(); renderBuyList(); renderSavedPlans(); renderProgress();
   if(!document.getElementById("walletModal").hidden) renderWalletModal();
 }
 function trustBox(){
@@ -1049,14 +1325,14 @@ function renderWalletModal(){
 }
 function focusModal(){
   const dlg=document.getElementById("walletDialog");
-  const first=dlg.querySelector(".wm-row,.btn,.wm-close");
+  const first=dlg.querySelector(".wm-row,.wm-actions .btn,.btn:not(.wm-close),.wm-close");
   if(first)first.focus();
 }
 function openWalletModal(view,trigger){
   lastTrigger=trigger||document.activeElement;
   walletView=view||(wallet.address?"account":"list");
   const ov=document.getElementById("walletModal");
-  ov.hidden=false;
+  clearTimeout(modalTimer); ov.hidden=false;
   requestAnimationFrame(()=>ov.classList.add("open"));
   document.body.classList.add("modal-open");
   renderWalletModal(); focusModal();
@@ -1065,7 +1341,7 @@ function closeWalletModal(){
   const ov=document.getElementById("walletModal");
   ov.classList.remove("open");
   document.body.classList.remove("modal-open");
-  setTimeout(()=>{ov.hidden=true;},240);
+  modalTimer=setTimeout(()=>{ov.hidden=true;},240);
   if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();
 }
 document.getElementById("walletModal").addEventListener("click",(e)=>{
@@ -1087,16 +1363,16 @@ function renderHoldings(){
   const p=planState(); lastPlan=p;
   const card=(leg,i,held,units,target)=>{
     const drift=held-target, pct=target>0?Math.min(100,held/target*100):0;
-    const pill=!wallet.address?'<span class="hold-pill flat">Connect to compare</span>'
+    const pill=!wallet.address?'<span class="hold-pill flat">Target, connect to compare</span>'
       :drift>=0?'<span class="hold-pill up">+'+fmtUsd(drift)+' above target</span>'
       :'<span class="hold-pill down">'+fmtUsd(-drift)+' to top up</span>';
-    return '<div class="hold-card"><div class="hold-card-top"><span class="hold-dot" style="background:'+LEG_STYLE[i].bg+'"></span><b>'+esc(cleanLabel(leg.label))+'</b><span class="hold-val">'+fmtUsd(held)+'</span></div>'+
+    return '<div class="hold-card"><div class="hold-card-top"><span class="hold-dot" style="background:'+LEG_STYLE[i].bg+'" role="img" aria-label="'+esc(leg.symbol)+' logo">'+(LEG_ICON[i]||'')+'</span><b>'+esc(cleanLabel(leg.label))+'</b><span class="hold-val">'+fmtUsd(held)+'</span></div>'+
       '<div class="hold-meta"><span>'+(wallet.address?units.toFixed(units>=100?2:4)+" "+esc(leg.symbol)+" held":"Target "+Math.round(p.g.w[i]*100)+"% of basket")+'</span><span>Target '+fmtUsd(target)+'</span></div>'+
       '<div class="hold-progress" aria-hidden="true"><i style="width:'+pct+'%;background:'+LEG_STYLE[i].bg+'"></i></div>'+pill+'</div>';
   };
   if(!wallet.address){
     document.getElementById("holdingsIntro").textContent="Your basket target, leg by leg. Connect a wallet and SchoolFees compares what you already hold with each target.";
-    box.innerHTML='<div class="hold-grid">'+DATA.legs.map((leg,i)=>p.g.w[i]?card(leg,i,p.basketUsd*p.g.w[i],0,p.basketUsd*p.g.w[i]):"").join("")+'</div>';
+    box.innerHTML='<div class="hold-grid">'+DATA.legs.map((leg,i)=>p.g.w[i]?card(leg,i,0,0,p.basketUsd*p.g.w[i]):"").join("")+'</div>';
     return;
   }
   let heldUsd=0;
@@ -1116,15 +1392,29 @@ function renderHoldings(){
 function renderBuyList(){
   const box=document.getElementById("buyList"); if(!box) return;
   const p=planState();
+  if(!p.valid){box.innerHTML="<p>Fix the plan above first. Buy links appear when fee, amount and date are valid.</p>";return;}
   box.innerHTML=DATA.legs.map((leg,i)=>{
     if(!p.g.w[i]) return "";
-    const usd=p.basketUsd*p.g.w[i];
+    const target=p.basketUsd*p.g.w[i];
+    let units=wallet.address?(wallet.tokens[MINTS[i].mint]||0):0;
+    if(i===4&&wallet.address)units+=(wallet.sol||0);
+    const held=units*(leg.priceUsd||0);
+    const shortfall=Math.max(0,target-held);
     const known=MINTS[i]&&(!MINTS[i].onlySymbol||MINTS[i].onlySymbol.test(leg.symbol||""));
-    return '<div class="buy-row"><div><b>'+esc(cleanLabel(leg.label))+' - '+fmtUsd(usd)+'</b><span>'+(i===0?"Get USDC, the dollar anchor of the basket.":"Swap USDC into "+esc(MINTS[i].buySymbol)+" in your wallet.")+(known?' Mint '+MINTS[i].mint.slice(0,4)+"..."+MINTS[i].mint.slice(-4)+", check it on Jupiter before approving.":" Opens Jupiter search for this stock, check the mint before approving.")+'</span></div><a class="btn primary" target="_blank" rel="noopener" href="'+jupiterUrl(i,usd)+'">Buy on Jupiter</a></div>';
+    if(wallet.address&&shortfall<0.01){
+      return '<div class="buy-row"><div><b>'+esc(cleanLabel(leg.label))+' - target met</b><span>You hold '+fmtUsd(held)+' against a '+fmtUsd(target)+' target. No buy needed for this leg.</span></div><span class="hold-pill up">Done</span></div>';
+    }
+    const action=i===0
+      ? "Top up USDC by "+fmtUsd(shortfall)+" in your wallet. USDC is the anchor, keep it as USDC."
+      : "Swap "+fmtUsd(shortfall)+" of USDC into "+esc(MINTS[i].buySymbol)+". Estimated output, check mint, price and slippage on Jupiter.";
+    const link=i===0
+      ? '<a class="btn primary" target="_blank" rel="noopener" href="https://jup.ag/swap/'+SOL_MINT+'-'+USDC_MINT+'">Get USDC on Jupiter</a>'
+      : '<a class="btn primary" target="_blank" rel="noopener" href="'+jupiterUrl(i,shortfall)+'">Buy shortfall</a>';
+    return '<div class="buy-row"><div><b>'+esc(cleanLabel(leg.label))+' - '+(wallet.address?"shortfall ":"target ")+fmtUsd(shortfall)+'</b><span>'+action+(known?' Mint '+MINTS[i].mint.slice(0,4)+"..."+MINTS[i].mint.slice(-4)+'.':" Opens Jupiter search, check the mint.")+' Keep some SOL aside for network fees.</span></div>'+link+'</div>';
   }).join("");
-  const months=p.days/30.44, gapUsd=p.basketUsd-p.fee;
-  document.getElementById("paceLine").innerHTML=gapUsd<0&&months>=1
-    ? "Pace to close the gap: about <strong>"+fmt(-gapUsd*p.rate/months)+" a month</strong> for "+Math.floor(months)+" months. Save the plan, share it, and set a reminder."
+  const months=p.days/30.44, gapUsd=p.basketUsd-p.fee, payments=Math.max(1,Math.ceil(months));
+  document.getElementById("paceLine").innerHTML=gapUsd<0&&p.days>30
+    ? "Pace to close the gap: about <strong>"+fmt(-gapUsd*p.rate/payments)+" a month</strong> for "+payments+" months. Save the plan, share it, and set a reminder."
     : "Save this plan, share it with family, and set a reminder before fees are due on "+p.due+".";
 }
 async function rpc(method,params){
@@ -1135,11 +1425,12 @@ async function rpc(method,params){
 }
 async function refreshBalances(){
   if(!wallet.address) return;
+  const seq=++balanceSeq, addr=wallet.address;
   wallet.error="";
   try{
     try{
       const r=await fetch("/api/balance?address="+encodeURIComponent(wallet.address));
-      if(r.ok){const d=await r.json(); wallet.sol=d.sol; wallet.tokens=d.tokens||{}; renderWallet(); return;}
+      if(r.ok){const d=await r.json(); if(seq!==balanceSeq||wallet.address!==addr)return; wallet.sol=d.sol; wallet.tokens=d.tokens||{}; recordSnapshot(); if(d.partial)wallet.error="Some token balances could not be read. Refresh to try again."; renderWallet(); return;}
     }catch(e){/* static host: fall through to direct RPC */}
     const bal=await rpc("getBalance",[wallet.address,{commitment:"confirmed"}]);
     wallet.sol=(bal.value||0)/1e9;
@@ -1151,8 +1442,9 @@ async function refreshBalances(){
         (r.value||[]).forEach(a=>{const info=a.account.data.parsed.info;const amt=info.tokenAmount.uiAmount||0;wallet.tokens[info.mint]=(wallet.tokens[info.mint]||0)+amt;});
       }catch(e){/* one program failing should not hide the other */}
     }
-  }catch(e){ wallet.error="Balances could not be read right now. Your wallet is connected, try Refresh balances in a moment."; }
-  renderWallet();
+    if(seq===balanceSeq&&wallet.address===addr)recordSnapshot();
+  }catch(e){ if(seq===balanceSeq&&wallet.address===addr)wallet.error="Balances could not be read right now. Your wallet is connected, try Refresh balances in a moment."; }
+  if(seq===balanceSeq&&wallet.address===addr)renderWallet();
 }
 async function connectWallet(name){
   const provider=getProvider(name);
@@ -1165,9 +1457,9 @@ async function connectWallet(name){
     const pk=(resp&&resp.publicKey)||provider.publicKey;
     if(!pk) throw new Error("No public key returned");
     wallet={provider,name,address:pk.toString(),sol:null,tokens:{},error:""};
-    if(provider.on) provider.on("accountChanged",(pk2)=>{ if(pk2){wallet.address=pk2.toString();wallet.sol=null;renderWallet();refreshBalances();} else disconnectWallet(); });
+    if(provider.on) provider.on("accountChanged",(pk2)=>{ if(pk2){wallet.address=pk2.toString();wallet.sol=null;wallet.tokens={};balanceSeq++;renderWallet();refreshBalances();} else disconnectWallet(); });
     connectingName=""; walletView="account";
-    toast(name+" connected: "+shortAddr(wallet.address));
+    migrateGuestPlans(); toast(name+" connected: "+shortAddr(wallet.address));
     renderWallet(); await refreshBalances();
   }catch(e){
     connectingName=name;
@@ -1182,7 +1474,8 @@ async function disconnectWallet(){
   toast("Wallet disconnected."); renderWallet(); closeWalletModal();
 }
 function savedKey(){return "schoolfees.plans."+(wallet.address||"guest");}
-function loadSaved(){try{return JSON.parse(localStorage.getItem(savedKey())||"[]");}catch(e){return[];}}
+function loadSaved(){try{const v=JSON.parse(localStorage.getItem(savedKey())||"[]");return Array.isArray(v)?v.filter(pl=>pl&&CUR[pl.home]&&isFinite(pl.fee)&&isFinite(pl.amt)&&/^\d{4}-\d{2}-\d{2}$/.test(pl.due||"")):[];}catch(e){return[];}}
+function migrateGuestPlans(){if(!wallet.address)return;try{const guest=JSON.parse(localStorage.getItem("schoolfees.plans.guest")||"[]");if(Array.isArray(guest)&&guest.length){const cur=loadSaved();localStorage.setItem(savedKey(),JSON.stringify([...cur,...guest].slice(0,12)));localStorage.removeItem("schoolfees.plans.guest");}}catch(e){}}
 function renderSavedPlans(){
   const box=document.getElementById("savedPlans"); if(!box) return;
   const plans=loadSaved();
@@ -1239,9 +1532,12 @@ function exportSummary(){
 }
 function addReminder(){
   const p=planState();
+  if(!p.valid){toast("Fix the plan first, then add a reminder.");return;}
   const remind=new Date(p.due+"T09:00:00Z"); remind.setUTCDate(remind.getUTCDate()-30);
+  if(remind<Date.now()){toast("Fees are due within 30 days, set a reminder for today instead.");remind.setTime(Date.now()+3600000);}
+  const icsEsc=(t)=>String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
   const stamp=(d)=>d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SchoolFees//Plan//EN","BEGIN:VEVENT","UID:schoolfees-"+Date.now()+"@schoolfees","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(remind),"SUMMARY:SchoolFees top-up check"+(p.child?" for "+p.child:""),"DESCRIPTION:Check your SchoolFees plan. Fee "+fmtUsd(p.fee)+" due "+p.due+". "+shareUrl(),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SchoolFees//Plan//EN","BEGIN:VEVENT","UID:schoolfees-"+Date.now()+"@schoolfees","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(remind),"SUMMARY:"+icsEsc("SchoolFees top-up check"+(p.child?" for "+p.child:"")),"DESCRIPTION:"+icsEsc("Check your SchoolFees plan. Fee "+fmtUsd(p.fee)+" due "+p.due+". "+shareUrl()),"DTEND:"+stamp(new Date(remind.getTime()+3600000)),"BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY","DESCRIPTION:SchoolFees top-up check","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="schoolfees-reminder.ics"; a.click();
   toast("Reminder file downloaded for 30 days before fees are due.");
 }
@@ -1254,9 +1550,10 @@ document.getElementById("reminderBtn").addEventListener("click",addReminder);
 // Share link params
 (function(){const q=new URLSearchParams(location.search);
   if(q.get("cur")&&CUR[q.get("cur")]){home=q.get("cur");document.getElementById("currency").value=home;}
-  if(q.get("fee"))document.getElementById("fee").value=Number(q.get("fee")).toLocaleString("en-US");
-  if(q.get("amt"))document.getElementById("naira").value=Number(q.get("amt")).toLocaleString(CUR[home].locale);
-  if(q.get("due"))document.getElementById("due").value=q.get("due");
+  const qFee=Number(q.get("fee")), qAmt=Number(q.get("amt"));
+  if(qFee>0&&isFinite(qFee))document.getElementById("fee").value=qFee.toLocaleString("en-US");
+  if(qAmt>0&&isFinite(qAmt))document.getElementById("naira").value=qAmt.toLocaleString(CUR[home].locale,{minimumFractionDigits:MINOR[home],maximumFractionDigits:MINOR[home]});
+  if(/^\d{4}-\d{2}-\d{2}$/.test(q.get("due")||""))document.getElementById("due").value=q.get("due");
   if(q.get("child"))document.getElementById("child").value=q.get("child");
 })();
 renderWallet();
