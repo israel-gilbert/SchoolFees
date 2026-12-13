@@ -283,7 +283,140 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
  .sec-head{margin-bottom:14px}
 }
 @media(max-width:620px){.trust-strip{display:none}.hero{padding-top:28px}.rate-card{display:none}.hero .banner{margin-top:14px;font-size:13.5px;padding:11px 14px}}
-@media(max-width:390px){.trust-strip{grid-template-columns:1fr}.chip{padding:10px 12px}}
+@media(max-width:390px){.trust-strip{grid-template-columns:1fr}.chip{padding:10px 12px}.pill{display:none}}
+
+/* v4 wallet product */
+.wallet-btn{min-height:44px;border:0;border-radius:999px;background:var(--lime);color:#163300;font-weight:900;padding:10px 17px;cursor:pointer;white-space:nowrap}
+.wallet-btn.connected{background:#fff;color:var(--green)}
+.wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wallet-card{padding:24px}
+.wallet-card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.wallet-card p{color:var(--muted);line-height:1.6;margin:0 0 16px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:48px;border-radius:999px;border:1.5px solid #cfd8cf;background:#fff;color:var(--green);font-weight:850;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.lime{background:var(--lime);color:#163300;border-color:var(--lime)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.wallet-status{background:var(--mint);border:1px solid #cfe7d8;border-radius:18px;padding:16px;line-height:1.6;color:#234438}
+.wallet-status.warn{background:var(--amber-bg);border-color:#f2d492;color:#7c4a03}
+.addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;word-break:break-all}
+.net{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:800;color:var(--green)}
+.net i{width:8px;height:8px;border-radius:50%;background:#0b7a43;display:block}
+.hold-row{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hold-row:last-child{border-bottom:0}
+.hold-row b{font-size:15.5px}.hold-row span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.hold-row .r{text-align:right;font-variant-numeric:tabular-nums}
+.buy-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.buy-row:last-child{border-bottom:0}
+.buy-row b{display:block}.buy-row span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.saved-plan{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.saved-plan b{display:block}.saved-plan span{color:var(--muted);font-size:13px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#082e22;color:#fff;border-radius:999px;padding:13px 19px;font-weight:800;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.wallet-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.wallet-btn{padding:10px 13px;font-size:14px}.nav-in{gap:8px}.brand{font-size:18px;gap:8px}.mark{width:36px;height:36px}.pill{padding:8px 10px;font-size:11.5px}.buy-row{grid-template-columns:1fr}.buy-row .btn{width:100%}.saved-plan{align-items:flex-start;flex-direction:column}}
+
+/* v5 wallet popup system: Jupiter panel + RainbowKit account modal pattern */
+.wallet-btn{display:inline-flex;align-items:center;gap:9px}
+.wallet-btn .w-ident{width:24px;height:24px;border-radius:50%;flex:0 0 auto;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(8,46,34,.25)}
+.wallet-btn .w-chev{font-size:12px;opacity:.75}
+.wallet-btn .w-spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(22,51,0,.25);border-top-color:#163300;animation:wspin .8s linear infinite;flex:0 0 auto}
+@keyframes wspin{to{transform:rotate(360deg)}}
+body.modal-open{overflow:hidden}
+.wm-overlay{position:fixed;inset:0;z-index:80;background:rgba(8,46,34,.55);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.wm-overlay.open{opacity:1;pointer-events:auto}
+.wm-dialog{background:#fff;color:var(--ink);width:min(440px,100%);max-height:min(88dvh,760px);overflow-y:auto;border-radius:28px;box-shadow:0 32px 80px rgba(8,46,34,.38),0 4px 16px rgba(8,46,34,.18);padding:26px;transform:translateY(14px) scale(.985);transition:transform .26s cubic-bezier(.22,1,.36,1);position:relative}
+.wm-overlay.open .wm-dialog{transform:none}
+.wm-handle{display:none}
+.wm-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+.wm-head h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:850;line-height:1.2}
+.wm-head p{margin:6px 0 0;color:var(--muted);line-height:1.55;font-size:14.5px}
+.wm-close{margin-left:auto;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:0 0 auto;border:1px solid var(--line);background:#fffdf8;border-radius:50%;font-size:19px;line-height:1;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.wm-close:hover{background:var(--mint)}
+.wm-list{display:grid;gap:10px;margin-top:20px}
+.wm-row{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px 10px 10px;border:1.5px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;text-align:left;transition:border-color .15s ease,background .15s ease,transform .15s ease;text-decoration:none;color:var(--ink)}
+.wm-row:hover{border-color:var(--green2);background:#fffdf8;transform:translateY(-1px)}
+.wm-row:active{transform:scale(.995)}
+.wm-logo{width:44px;height:44px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;font-weight:900;font-size:19px}
+.wm-logo.phantom{background:#ab9ff2;color:#3c315b}
+.wm-logo.solflare{background:#ffef46;color:#111}
+.wm-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.wm-logo.phantom img{object-fit:cover;padding:0}
+.wm-row-main{flex:1;min-width:0}
+.wm-row-name{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:850;letter-spacing:-.01em}
+.wm-row-sub{color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.45}
+.wm-badge{font-size:11.5px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.wm-badge.detected{background:var(--mint);color:#0b6b3a}
+.wm-badge.install{background:#f3ead9;color:#7c5a12}
+.wm-chev{color:#9aa79f;font-size:22px;line-height:1;flex:0 0 auto}
+.wm-trust{margin-top:20px;background:var(--mint);border:1px solid #cfe7d8;border-radius:18px;padding:15px 17px;color:#234438;font-size:13.5px;line-height:1.6}
+.wm-trust b{color:var(--green)}
+.wm-trust ul{margin:8px 0 0;padding-left:18px}
+.wm-trust li{margin:3px 0}
+.wm-centre{text-align:center;padding:14px 4px 4px}
+.wm-big-logo{width:76px;height:76px;border-radius:24px;margin:8px auto 18px;display:grid;place-items:center;overflow:hidden;font-weight:900;font-size:32px}
+.wm-big-logo.phantom{background:#ab9ff2;color:#3c315b}
+.wm-big-logo.solflare{background:#ffef46;color:#111}
+.wm-big-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.wm-big-logo.phantom img{object-fit:cover;padding:0}
+.wm-spinner{width:34px;height:34px;margin:0 auto 16px;border-radius:50%;border:3.5px solid #dcebe1;border-top-color:var(--green2);animation:wspin .8s linear infinite}
+.wm-centre h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.wm-centre p{margin:0 auto;color:var(--muted);line-height:1.6;max-width:32em;font-size:14.5px}
+.wm-error-icon{width:56px;height:56px;margin:4px auto 16px;border-radius:50%;background:var(--red-bg);color:var(--red);display:grid;place-items:center;font-size:27px;font-weight:900}
+.wm-actions{display:grid;gap:10px;margin-top:22px}
+.wm-actions .btn{width:100%;min-height:52px}
+.wm-acct-top{display:flex;align-items:center;gap:14px}
+.wm-ident-lg{width:54px;height:54px;border-radius:50%;flex:0 0 auto;border:3px solid #fff;box-shadow:0 6px 18px rgba(8,46,34,.22)}
+.wm-acct-addr{font-size:20px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.wm-acct-wallet{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:3px}
+.wm-acct-wallet .wm-logo{width:20px;height:20px;border-radius:6px;font-size:11px}
+.wm-acct-wallet .wm-logo.phantom img{padding:0}
+.wm-net{margin-left:auto}
+.wm-balances{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px}
+.wm-balance{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:16px}
+.wm-balance small{display:block;color:var(--muted);font-size:11.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+.wm-balance strong{font-size:25px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;display:block}
+.wm-balance span{color:var(--muted);font-size:13px;font-weight:650}
+.wm-basket-total{margin-top:11px;background:var(--green);color:#fff;border-radius:20px;padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.wm-basket-total small{display:block;color:#bfe3d2;font-size:11.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+.wm-basket-total strong{font-size:26px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wm-basket-total span{color:#d7ecdf;font-size:13.5px;text-align:right;line-height:1.45}
+.wm-full-addr{margin-top:16px;background:#f7f2e7;border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.wm-full-addr small{display:block;color:var(--muted);font-size:11.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.wm-full-addr code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:700;word-break:break-all;line-height:1.55;color:var(--ink)}
+.wm-acct-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wm-acct-actions .btn{min-height:50px;width:100%}
+.wm-disconnect{width:100%;min-height:52px;margin-top:18px;border:1.5px solid #f0c9c4;background:#fff;color:var(--red);border-radius:999px;font-weight:850;cursor:pointer}
+.wm-disconnect:hover{background:var(--red-bg)}
+.wm-warn{margin-top:14px;background:var(--amber-bg);border:1px solid #f2d492;color:#7c4a03;border-radius:16px;padding:13px 15px;font-size:13.5px;line-height:1.55}
+/* v5 wallet section summary and holdings cards */
+.wallet-summary{display:flex;gap:16px;align-items:center}
+.wallet-summary .wm-ident-lg{width:58px;height:58px}
+.wallet-summary h3{margin:0 0 4px}
+.wallet-summary p{margin:0}
+.hold-grid{display:grid;gap:11px;margin-top:6px}
+.hold-card{border:1px solid var(--line);border-radius:20px;padding:16px 17px;background:#fffdf8}
+.hold-card-top{display:flex;align-items:center;gap:11px}
+.hold-dot{width:13px;height:13px;border-radius:50%;flex:0 0 auto}
+.hold-card-top b{font-size:15.5px}
+.hold-card-top .hold-val{margin-left:auto;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hold-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:650;margin-top:7px;font-variant-numeric:tabular-nums}
+.hold-progress{height:8px;background:#f0e9dc;border-radius:999px;overflow:hidden;margin-top:12px}
+.hold-progress i{display:block;height:100%;border-radius:999px;transition:width .5s ease}
+.hold-pill{display:inline-flex;margin-top:11px;font-size:12.5px;font-weight:850;padding:6px 10px;border-radius:999px}
+.hold-pill.up{background:var(--mint);color:#0b6b3a}
+.hold-pill.down{background:var(--amber-bg);color:#7c4a03}
+.hold-pill.flat{background:#f3ead9;color:#7c5a12}
+.sign-note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:12px}
+@media(max-width:700px){
+  .wm-overlay{place-items:end center;padding:0}
+  .wm-dialog{width:100%;max-height:92dvh;border-radius:28px 28px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(36px)}
+  .wm-handle{display:block;width:44px;height:5px;border-radius:999px;background:#ddd3c0;margin:2px auto 16px}
+  .wm-balances{grid-template-columns:1fr 1fr}
+  .wm-balance strong{font-size:21px}
+  .wallet-summary{align-items:flex-start}
+}
+@media(max-width:390px){.wm-acct-actions{grid-template-columns:1fr 1fr}.wm-balance{padding:14px}}
 </style>
 </head>
 <body>
@@ -300,8 +433,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
       <a href="#plan">Your plan</a>
       <a href="#basket">The basket</a>
       <a href="#scenarios">If currency moves</a>
-      <a href="#how">How it works</a>
-      <span class="pill sample" id="livePill"><span class="dot" aria-hidden="true"></span><span id="livePillText">LOADING</span></span>
+      <a href="#wallet">Wallet</a><a href="#how">How it works</a>
+      <button type="button" class="wallet-btn" id="navWalletBtn" aria-haspopup="dialog"><span id="navWalletLabel">Connect wallet</span></button><span class="pill sample" id="livePill"><span class="dot" aria-hidden="true"></span><span id="livePillText">LOADING</span></span>
     </nav>
   </div>
 </header>
@@ -314,14 +447,14 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
         <h1>Will school fees be <span class="hl">covered</span> on time?</h1>
         <p class="lede">Fees are often fixed in dollars, while you save in your own currency. Enter the fee, the due date, and what you have now. SchoolFees prices a basket live and answers in your currency: covered, short, or ahead, and by how much. Nigeria is featured first, with live Naira pricing.</p>
         <ul class="trust">
-          <li>No wallet needed to try it</li>
+          <li>Connect your wallet when ready</li>
           <li>Live prices, your currency</li>
           <li>Exact top-up if you are short</li>
         </ul>
         <div class="trust-strip" aria-label="Why families can trust the answer">
           <div><b>Live market data</b><span>Rates and basket prices from CoinGecko API.</span></div>
           <div><b>Global by design</b><span>Save in one currency, fees due in dollars.</span></div>
-          <div><b>No wallet to try</b><span>Check the plan before moving any money.</span></div>
+          <div><b>Your wallet, your money</b><span>Connect Phantom or Solflare. You approve every swap.</span></div>
           <div><b>Honest limits</b><span>Planning only, no return is promised.</span></div>
         </div>
         <div class="rate-card" aria-live="polite">
@@ -375,7 +508,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
           </div>
         </div>
         <button class="cta" type="submit">See if I am covered</button>
-        <p class="micro">Planning only. No real money moves here, and wallet connect is not built yet.</p>
+        <p class="micro">Your money stays in your wallet. SchoolFees never holds funds or keys, and you approve every swap yourself.</p>
       </form>
     </div>
   </div>
@@ -393,6 +526,53 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
     </div>
   </section>
 
+
+  <section id="wallet" aria-labelledby="walletTitle">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="sec-eyebrow">Your wallet, your money</p><h2 id="walletTitle">Hold the basket in your own wallet</h2><p>Connect Phantom or Solflare to see real balances against your target, save this plan, and prepare each leg on Jupiter. SchoolFees never holds funds or keys. You approve every swap yourself.</p></div></div>
+      <div class="wallet-grid">
+        <article class="card wallet-card">
+          <div class="wallet-summary">
+            <div class="wm-ident-lg" id="summaryIdent" aria-hidden="true" style="background:linear-gradient(135deg,#0b3d2e,#c8f169)"></div>
+            <div>
+              <h3 id="summaryTitle">Your wallet</h3>
+              <p id="summaryText">Connect Phantom or Solflare to see real balances against your target. Connecting only shares your public address.</p>
+            </div>
+          </div>
+          <div style="height:16px"></div>
+          <div class="wallet-status" id="walletStatus" aria-live="polite">Checking for a Solana wallet in this browser.</div>
+          <div style="height:14px"></div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="openWalletBtn">Connect wallet</button>
+            <span class="net"><i></i>Solana mainnet</span>
+          </div>
+          <p class="sign-note"><strong>Self-custodial, always.</strong> SchoolFees never holds your funds or keys, and will never ask for your seed phrase. Every swap and signature is approved by you, inside your own wallet.</p>
+          <p class="sign-note" id="walletHelp">On your phone, open this page inside the Phantom or Solflare app browser, then tap Connect wallet. Only install a wallet from its official site, never from a search ad.</p>
+        </article>
+        <article class="card wallet-card">
+          <h3>Holdings against target</h3>
+          <p id="holdingsIntro">Connect a wallet and SchoolFees compares what you already hold with the basket target above.</p>
+          <div id="holdings"></div>
+        </article>
+        <article class="card wallet-card">
+          <h3>Buy the basket, leg by leg</h3>
+          <p>Each link opens Jupiter with the pair and amount prepared. Check the mint, price and slippage, then approve in your own wallet.</p>
+          <div id="buyList"></div>
+        </article>
+        <article class="card wallet-card">
+          <h3>Save, share and stay on pace</h3>
+          <p id="paceLine">Save this plan, share it with family, and set a reminder before fees are due.</p>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="savePlan">Save plan</button>
+            <button type="button" class="btn" id="sharePlan">Copy share link</button>
+            <button type="button" class="btn" id="exportPlan">Copy summary</button>
+            <button type="button" class="btn" id="reminderBtn">Add reminder</button>
+          </div>
+          <p class="sign-note">Saving with a wallet asks you to sign a plain message. That signature only proves the wallet is yours and saves the plan on this device. It moves no money and gives SchoolFees no access to your funds.</p><div id="savedPlans"></div>
+        </article>
+      </div>
+    </div>
+  </section>
   <section id="basket" aria-labelledby="basketTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -431,12 +611,12 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
       </div>
       <div class="faq" aria-label="Questions families ask">
         <details><summary>Does this work outside Nigeria?</summary><p>Yes. Choose your home currency above. SchoolFees uses live CoinGecko rates for Naira, US dollars, pounds, euros, Kenyan shillings, Ghana cedis and South African rand. The fee stays in US dollars, which is how many international and private schools bill.</p></details>
-        <details><summary>Is my money invested here?</summary><p>No. This preview is a planning calculator. Wallet connect and on-chain holding are not built yet, and no real money moves here.</p></details>
+        <details><summary>Is my money invested here?</summary><p>Your money stays in your own Solana wallet. Connect Phantom or Solflare to see balances against your target, save your plan with a signed message, and prepare each basket leg on Jupiter. You approve every swap in your wallet.</p></details>
         <details><summary>Can the basket go down?</summary><p>Yes. Gold, Bitcoin, tokenized stocks and SOL can fall. That is why the mix moves toward USDC as the due date gets closer, and why no return is promised.</p></details>
         <details><summary>Where do prices come from?</summary><p>Live basket prices and home-currency rates come through the server from CoinGecko API. If live data is unavailable, the page labels figures SAMPLE and never presents them as live.</p></details>
       </div>
       <div class="limits">
-        <strong>Honest limits.</strong> This is a planning tool, not financial advice. Prices move, and the basket can go down as well as up. Stablecoins aim to hold dollar value, they do not pay interest here. Tokenized stocks carry issuer risk and are not available to US persons. Wallet connect and on-chain holding are not built yet, so no real money moves in this demo. Data by CoinGecko API.
+        <strong>Honest limits.</strong> This is a planning tool, not financial advice. Prices move, and the basket can go down as well as up. Stablecoins aim to hold dollar value, they do not pay interest here. Tokenized stocks carry issuer risk and are not available to US persons. SchoolFees is self-custodial: it never holds your funds or keys, and every swap is approved by you in your own wallet. Data by CoinGecko API.
       </div>
     </div>
   </section>
@@ -449,7 +629,14 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
   </div>
 </footer>
 
-<div class="bottom-bar" id="bottomBar"><div class="bb-text"><small id="bbLabel">Your answer</small><strong id="bbValue">Loading prices</strong></div><button type="button" id="bbBtn">See verdict</button></div>
+
+<div class="wm-overlay" id="walletModal" hidden>
+  <div class="wm-dialog" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle" id="walletDialog">
+    <div class="wm-handle" aria-hidden="true"></div>
+    <div id="walletModalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="bottom-bar" id="bottomBar"><div class="bb-text"><small id="bbLabel">Your answer</small><strong id="bbValue">Loading prices</strong></div><button type="button" id="bbBtn">See verdict</button></div>
 <script>
 // Prices: live from /api/prices when served by src/server.ts (the
 // CoinGecko key stays on the server). On a static host with no API,
@@ -626,6 +813,7 @@ function render() {
       "<div class=\"scen-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.min(100, Math.abs(gap) / 1000) + "%;background:" + (gap >= 0 ? "#0b7a43" : "#b42318") + "\"></i></div>" +
       "</article>";
   }).join("");
+  if(window.__sfWalletReady) renderWallet();
 }
 function setBanner() {
   const banner = document.getElementById("banner");
@@ -692,6 +880,387 @@ document.getElementById("currency").addEventListener("change", (e) => {
 });
 document.getElementById("bbBtn").addEventListener("click", () =>
   document.getElementById("verdict").scrollIntoView({ behavior: "smooth", block: "start" }));
+
+// v4 wallet product. Self-custodial: read-only RPC balances, signed
+// message to save a plan, Jupiter links the user approves in wallet.
+const MINTS=[
+ {mint:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",buySymbol:"USDC"},
+ {mint:"AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",buySymbol:"XAUt0"},
+ {mint:"cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",buySymbol:"cbBTC"},
+ {mint:"Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",buySymbol:"NVDAx",onlySymbol:/^NVDAx$/i},
+ {mint:"So11111111111111111111111111111111111111112",buySymbol:"SOL"},
+];
+const USDC_MINT=MINTS[0].mint, SOL_MINT=MINTS[4].mint;
+let wallet={provider:null,name:"",address:"",sol:null,tokens:{},error:""};
+let walletView="list", connectingName="", connectError="", lastTrigger=null;
+// Official wallet marks, shown only to identify the wallet the user picks.
+// Phantom icon: Phantom developer docs, Logos and assets.
+// Solflare icon: official app icon from solflare.com.
+const WALLET_LOGOS={
+  Phantom:"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiBmaWxsPSIjQUI5RkYyIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTUuNjQxNiA4Mi4xNDc3QzUwLjg3NDQgODkuNDUyNSA0Mi44ODYyIDk4LjY5NjYgMzIuMjU2OCA5OC42OTY2QzI3LjIzMiA5OC42OTY2IDIyLjQwMDQgOTYuNjI4IDIyLjQwMDQgODcuNjQyNEMyMi40MDA0IDY0Ljc1ODQgNTMuNjQ0NSAyOS4zMzM1IDgyLjYzMzkgMjkuMzMzNUM5OS4xMjU3IDI5LjMzMzUgMTA1LjY5NyA0MC43NzU1IDEwNS42OTcgNTMuNzY4OUMxMDUuNjk3IDcwLjQ0NzEgOTQuODczOSA4OS41MTcxIDg0LjExNTYgODkuNTE3MUM4MC43MDEzIDg5LjUxNzEgNzkuMDI2NCA4Ny42NDI0IDc5LjAyNjQgODQuNjY4OEM3OS4wMjY0IDgzLjg5MzEgNzkuMTU1MiA4My4wNTI3IDc5LjQxMjkgODIuMTQ3N0M3NS43NDA5IDg4LjQxODIgNjguNjU0NiA5NC4yMzYxIDYyLjAxOTIgOTQuMjM2MUM1Ny4xODc3IDk0LjIzNjEgNTQuNzM5NyA5MS4xOTc5IDU0LjczOTcgODYuOTMxNEM1NC43Mzk3IDg1LjM3OTkgNTUuMDYxOCA4My43NjM4IDU1LjY0MTYgODIuMTQ3N1pNODAuNjEzMyA1My4zMTgyQzgwLjYxMzMgNTcuMTA0NCA3OC4zNzk1IDU4Ljk5NzUgNzUuODgwNiA1OC45OTc1QzczLjM0MzggNTguOTk3NSA3MS4xNDc5IDU3LjEwNDQgNzEuMTQ3OSA1My4zMTgyQzcxLjE0NzkgNDkuNTMyIDczLjM0MzggNDcuNjM4OSA3NS44ODA2IDQ3LjYzODlDNzguMzc5NSA0Ny42Mzg5IDgwLjYxMzMgNDkuNTMyIDgwLjYxMzMgNTMuMzE4MlpNOTQuODEwMiA1My4zMTg0Qzk0LjgxMDIgNTcuMTA0NiA5Mi41NzYzIDU4Ljk5NzcgOTAuMDc3NSA1OC45OTc3Qzg3LjU0MDcgNTguOTk3NyA4NS4zNDQ3IDU3LjEwNDYgODUuMzQ0NyA1My4zMTg0Qzg1LjM0NDcgNDkuNTMyMyA4Ny41NDA3IDQ3LjYzOTIgOTAuMDc3NSA0Ny42MzkyQzkyLjU3NjMgNDcuNjM5MiA5NC44MTAyIDQ5LjUzMjMgOTQuODEwMiA1My4zMTg0WiIgZmlsbD0iI0ZGRkRGOCIvPgo8L3N2Zz4K",
+  Solflare:"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjkwIiBoZWlnaHQ9IjI5MCIgdmlld0JveD0iMCAwIDI5MCAyOTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8xNDZfMjk5KSI+CjxwYXRoIGQ9Ik02My4yOTUxIDFIMjI2LjcwNUMyNjEuMTEgMSAyODkgMjguODkwNSAyODkgNjMuMjk1MVYyMjYuNzA1QzI4OSAyNjEuMTEgMjYxLjExIDI4OSAyMjYuNzA1IDI4OUg2My4yOTUxQzI4Ljg5MDUgMjg5IDEgMjYxLjExIDEgMjI2LjcwNVY2My4yOTUxQzEgMjguODkwNSAyOC44OTA1IDEgNjMuMjk1MSAxWiIgZmlsbD0iI0ZGRUY0NiIgc3Ryb2tlPSIjRUVEQTBGIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTE0MC41NDggMTUzLjIzMUwxNTQuODMyIDEzOS40MzJMMTgxLjQ2MiAxNDguMTQ3QzE5OC44OTMgMTUzLjk1OCAyMDcuNjA5IDE2NC42MSAyMDcuNjA5IDE3OS42MkMyMDcuNjA5IDE5MC45OTkgMjAzLjI1MSAxOTguNTA0IDE5NC41MzYgMjA4LjE4OEwxOTEuODczIDIxMS4wOTNMMTkyLjg0MSAyMDQuMzE0QzE5Ni43MTQgMTc5LjYyIDE4OS40NTIgMTY4Ljk2OCAxNjUuNDg0IDE2MS4yMkwxNDAuNTQ4IDE1My4yMzFaTTEwNC43MTcgNjguNzM5TDE3Ny4zNDcgOTIuOTQ4OEwxNjEuNjEgMTA3Ljk1OUwxMjMuODQzIDk1LjM2OThDMTEwLjc3IDkxLjAxMiAxMDYuNDEyIDgzLjk5MTEgMTA0LjcxNyA2OS4yMjMyVjY4LjczOVpNMTAwLjM1OSAxOTEuNzI1TDExNi44MjIgMTc1Ljk4OEwxNDcuODExIDE4Ni4xNTdDMTY0LjAzMSAxOTEuNDgzIDE2OS41OTkgMTk4LjUwNCAxNjcuOTA1IDIxNi4xNzdMMTAwLjM1OSAxOTEuNzI1Wk03OS41MzkgMTIxLjUxNkM3OS41MzkgMTE2LjkxNyA4MS45NTk5IDExMi41NTkgODYuMDc1NiAxMDguOTI3QzkwLjQzMzQgMTE1LjIyMiA5Ny45Mzg0IDEyMC43OSAxMDkuODAxIDEyNC42NjRMMTM1LjQ2NCAxMzMuMTM3TDEyMS4xOCAxNDYuOTM3TDk2LjAwMTYgMTM4LjcwNUM4NC4zODA5IDEzNC44MzIgNzkuNTM5IDEyOS4wMjEgNzkuNTM5IDEyMS41MTZaTTE1NS41NTggMjQ4LjYxOEMyMDguODE5IDIxMy4yNzIgMjM3LjM4NyAxODkuMzA0IDIzNy4zODcgMTU5Ljc2OEMyMzcuMzg3IDE0MC4xNTggMjI1Ljc2NiAxMjkuMjYzIDIwMC4xMDQgMTIwLjc5TDE4MC43MzYgMTE0LjI1M0wyMzMuNzU2IDYzLjQxMjhMMjIzLjEwMyA1Mi4wMzQyTDIwNy4zNjcgNjUuODMzN0wxMzMuMDQzIDQxLjM4MThDMTEwLjA0MyA0OC44ODY5IDgwLjk5MTYgNzAuOTE3OCA4MC45OTE2IDkyLjk0ODdDODAuOTkxNiA5NS4zNjk3IDgxLjIzMzcgOTcuNzkwNyA4MS45NiAxMDAuNDU0QzYyLjgzNDIgMTExLjM0OCA1NS4wODcxIDEyMS41MTYgNTUuMDg3MSAxMzQuMTA1QzU1LjA4NzEgMTQ1Ljk2OCA2MS4zODE2IDE1Ny44MzEgODEuNDc1OCAxNjQuMzY4TDk3LjQ1NDIgMTY5LjY5NEw0Mi4yNTU5IDIyMi43MTNMNTIuOTA4MiAyMzQuMDkyTDcwLjA5NzIgMjE4LjM1NkwxNTUuNTU4IDI0OC42MThaIiBmaWxsPSIjMDIwNTBBIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTQ2XzI5OSI+CjxyZWN0IHdpZHRoPSIyOTAiIGhlaWdodD0iMjkwIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo="
+};
+const WALLET_SITES={Phantom:"https://phantom.com",Solflare:"https://solflare.com"};
+function walletLogo(name,cls){
+  return '<span class="'+(cls||"wm-logo")+' '+name.toLowerCase()+'" aria-hidden="true"><img src="'+WALLET_LOGOS[name]+'" alt="" loading="lazy" onerror="this.remove()"></span>';
+}
+function identStyle(address){
+  let h=0; for(let i=0;i<address.length;i++) h=(h*31+address.charCodeAt(i))>>>0;
+  const a=h%360, b=(a+70+(h>>8)%90)%360, c=(a+160+(h>>16)%90)%360;
+  return "background:radial-gradient(circle at 28% 24%,hsl("+b+",82%,68%),transparent 62%),radial-gradient(circle at 78% 82%,hsl("+c+",76%,52%),transparent 64%),linear-gradient(135deg,hsl("+a+",70%,46%),hsl("+b+",72%,34%))";
+}
+function basketHeldUsd(){
+  const p=planState(); let held=0;
+  DATA.legs.forEach((leg,i)=>{ if(!p.g.w[i])return; let u=wallet.tokens[MINTS[i].mint]||0; if(i===4)u+=(wallet.sol||0); held+=u*(leg.priceUsd||0); });
+  return held;
+}
+let lastPlan=null;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200);}
+function shortAddr(a){return a?a.slice(0,4)+"..."+a.slice(-4):"";}
+function getProvider(name){
+  if(name==="Phantom") return (window.phantom&&window.phantom.solana)||(window.solana&&window.solana.isPhantom?window.solana:null);
+  return window.solflare||null;
+}
+function planState(){
+  const fee=Math.max(0,Number(String(document.getElementById("fee").value).replace(/[^0-9.]/g,""))||0);
+  const amt=Math.max(0,Number(String(document.getElementById("naira").value).replace(/[^0-9.]/g,""))||0);
+  const due=document.getElementById("due").value||"2027-09-01";
+  const child=document.getElementById("child").value.trim();
+  const days=Math.max(0,Math.round((new Date(due+"T00:00:00Z")-Date.now())/86400000));
+  const rate=rateNow(), basketUsd=rate>0?amt/rate:0, g=weights(days);
+  return {fee,amt,due,child,days,rate,basketUsd,g,home};
+}
+function jupiterUrl(i,usd){
+  const leg=DATA.legs[i], m=MINTS[i];
+  if(!m||(m.onlySymbol&&!m.onlySymbol.test(leg.symbol||""))){
+    return "https://jup.ag/swap/"+USDC_MINT+"-"+encodeURIComponent(leg.symbol||"token");
+  }
+  if(i===0) return "https://jup.ag/swap/"+SOL_MINT+"-"+USDC_MINT+"?inAmount="+(usd>0?(usd/Math.max(DATA.legs[4].priceUsd,1)).toFixed(4):"");
+  return "https://jup.ag/swap/"+USDC_MINT+"-"+m.mint+"?inAmount="+usd.toFixed(2);
+}
+function renderWallet(){
+  const st=document.getElementById("walletStatus"), btn=document.getElementById("navWalletBtn");
+  const hasPhantom=!!getProvider("Phantom"), hasSolflare=!!getProvider("Solflare");
+  const openBtn=document.getElementById("openWalletBtn");
+  if(connectingName){
+    btn.innerHTML='<span class="w-spin" aria-hidden="true"></span><span>Connecting</span>';
+    btn.classList.remove("connected");
+  }else if(wallet.address){
+    btn.innerHTML='<span class="w-ident" style="'+identStyle(wallet.address)+'" aria-hidden="true"></span><span>'+esc(shortAddr(wallet.address))+'</span><span class="w-chev" aria-hidden="true">&#9662;</span>';
+    btn.classList.add("connected");
+  }else{
+    btn.innerHTML='<span>Connect wallet</span>';
+    btn.classList.remove("connected");
+  }
+  const ident=document.getElementById("summaryIdent");
+  if(wallet.address){
+    ident.setAttribute("style",identStyle(wallet.address));
+    document.getElementById("summaryTitle").textContent=shortAddr(wallet.address);
+    document.getElementById("summaryText").textContent=wallet.name+" connected on Solana mainnet. Tap your address any time to see balances, copy it, or disconnect.";
+    openBtn.textContent="View wallet";
+    st.className="wallet-status"+(wallet.error?" warn":"");
+    st.innerHTML="<strong>"+esc(wallet.name)+" connected.</strong> "+
+      (wallet.sol===null?"Reading balances from Solana mainnet.":"SOL <strong>"+wallet.sol.toFixed(4)+"</strong> and USDC <strong>"+fmtUsd(wallet.tokens[USDC_MINT]||0)+"</strong> in this wallet.")+
+      (wallet.error?"<br>"+esc(wallet.error):"");
+  }else{
+    ident.setAttribute("style","background:linear-gradient(135deg,#0b3d2e,#c8f169)");
+    document.getElementById("summaryTitle").textContent="Your wallet";
+    document.getElementById("summaryText").textContent="Connect Phantom or Solflare to see real balances against your target. Connecting only shares your public address.";
+    openBtn.textContent="Connect wallet";
+    st.className="wallet-status"+((hasPhantom||hasSolflare)?"":" warn");
+    st.innerHTML=(hasPhantom||hasSolflare)
+      ? "<strong>Wallet found in this browser.</strong> Tap Connect wallet and choose it. You will approve the connection inside your wallet."
+      : "<strong>No Solana wallet detected in this browser.</strong> Install Phantom or Solflare from its official site, or on your phone open this page inside your wallet app browser.";
+  }
+  renderHoldings(); renderBuyList(); renderSavedPlans();
+  if(!document.getElementById("walletModal").hidden) renderWalletModal();
+}
+function trustBox(){
+  return '<div class="wm-trust"><b>Your wallet, your money.</b><ul>'+
+    '<li>Connecting only shares your public address. It moves no money.</li>'+
+    '<li>SchoolFees never holds your funds or keys.</li>'+
+    '<li>Never enter your seed phrase here, or on any website.</li>'+
+    '<li>Every swap and signature is approved by you, in your wallet.</li></ul></div>';
+}
+function walletRow(name,sub){
+  const detected=!!getProvider(name);
+  const inner=walletLogo(name)+'<span class="wm-row-main"><span class="wm-row-name">'+name+
+    ' <span class="wm-badge '+(detected?"detected":"install")+'">'+(detected?"Detected":"Install")+'</span></span>'+
+    '<span class="wm-row-sub">'+sub+'</span></span><span class="wm-chev" aria-hidden="true">&#8250;</span>';
+  return detected
+    ? '<button type="button" class="wm-row" data-connect-wallet="'+name+'">'+inner+'</button>'
+    : '<a class="wm-row" href="'+WALLET_SITES[name]+'" target="_blank" rel="noopener" aria-label="Install '+name+' from its official site">'+inner+'</a>';
+}
+function modalHead(title,sub){
+  return '<div class="wm-head"><div><h2 id="walletModalTitle">'+title+'</h2>'+(sub?'<p>'+sub+'</p>':"")+'</div>'+
+    '<button type="button" class="wm-close" data-wm-close aria-label="Close wallet popup">&times;</button></div>';
+}
+function renderWalletModal(){
+  const body=document.getElementById("walletModalBody");
+  if(walletView==="connecting"&&connectingName){
+    body.innerHTML=modalHead("Connect "+connectingName,"")+
+      '<div class="wm-centre">'+walletLogo(connectingName,"wm-big-logo")+
+      '<div class="wm-spinner" aria-hidden="true"></div>'+
+      '<h3>Waiting for approval</h3><p>Approve the connection in your '+connectingName+' wallet. SchoolFees is only asking for your public address, nothing moves.</p></div>'+trustBox();
+  }else if(walletView==="error"){
+    body.innerHTML=modalHead("Connection not approved","")+
+      '<div class="wm-centre"><div class="wm-error-icon" aria-hidden="true">!</div>'+
+      '<h3>Nothing happened to your money</h3><p>'+esc(connectError||"The connection was not approved in your wallet.")+' You can try again, or choose a different wallet.</p></div>'+
+      '<div class="wm-actions"><button type="button" class="btn primary" data-connect-wallet="'+esc(connectingName||"Phantom")+'">Try again</button>'+
+      '<button type="button" class="btn" data-wm-view="list">Choose a different wallet</button></div>'+trustBox();
+  }else if(walletView==="account"&&wallet.address){
+    const held=basketHeldUsd(), p=planState(), drift=held-p.basketUsd;
+    body.innerHTML=modalHead("Your wallet","")+
+      '<div class="wm-acct-top"><div class="wm-ident-lg" style="'+identStyle(wallet.address)+'" aria-hidden="true"></div>'+
+      '<div><div class="wm-acct-addr">'+esc(shortAddr(wallet.address))+'</div>'+
+      '<div class="wm-acct-wallet">'+walletLogo(wallet.name)+esc(wallet.name)+' wallet</div></div>'+
+      '<span class="net wm-net"><i></i>Solana mainnet</span></div>'+
+      '<div class="wm-balances">'+
+        '<div class="wm-balance"><small>SOL balance</small><strong>'+(wallet.sol===null?"Reading":wallet.sol.toFixed(4))+'</strong><span>'+(wallet.sol===null?"from Solana mainnet":"about "+fmtUsd(wallet.sol*(DATA.legs[4].priceUsd||0)))+'</span></div>'+
+        '<div class="wm-balance"><small>USDC balance</small><strong>'+(wallet.sol===null?"Reading":fmtUsd(wallet.tokens[USDC_MINT]||0))+'</strong><span>the dollar anchor</span></div>'+
+      '</div>'+
+      '<div class="wm-basket-total"><div><small>Basket held</small><strong>'+fmtUsd(held)+'</strong></div>'+
+      '<span>'+(drift>=0?fmtUsd(drift)+" above this plan target":fmtUsd(-drift)+" below this plan target")+'</span></div>'+
+      (wallet.error?'<div class="wm-warn">'+esc(wallet.error)+'</div>':"")+
+      '<div class="wm-full-addr"><small>Full address</small><code>'+esc(wallet.address)+'</code></div>'+
+      '<div class="wm-acct-actions">'+
+        '<button type="button" class="btn" id="copyAddress">Copy address</button>'+
+        '<a class="btn" href="https://solscan.io/account/'+encodeURIComponent(wallet.address)+'" target="_blank" rel="noopener">View on Solscan</a>'+
+        '<button type="button" class="btn" id="refreshBalances">Refresh balances</button>'+
+        '<button type="button" class="btn" data-wm-view="list">Switch wallet</button>'+
+      '</div><div class="wm-trust"><b>Self-custodial.</b> SchoolFees never holds your funds or keys, and will never ask for your seed phrase. Every swap is approved by you, in your wallet.</div>'+
+      '<button type="button" class="wm-disconnect" id="disconnectWallet">Disconnect wallet</button>';
+  }else{
+    walletView="list";
+    body.innerHTML=modalHead("Connect wallet","Choose your Solana wallet. You will approve the connection inside the wallet itself.")+
+      '<div class="wm-list">'+
+        walletRow("Phantom","Popular Solana wallet, extension and mobile app")+
+        walletRow("Solflare","Solana wallet, extension and mobile app")+
+      '</div>'+
+      '<p class="sign-note">No wallet yet? Tap Install to get one from its official site. On your phone, open this page inside the wallet app browser, then connect. Fake wallet extensions copy names and logos, so never install from a search ad.</p>'+
+      trustBox();
+  }
+  body.querySelectorAll("[data-wm-close]").forEach(b=>b.addEventListener("click",closeWalletModal));
+  body.querySelectorAll("[data-connect-wallet]").forEach(b=>b.addEventListener("click",()=>connectWallet(b.dataset.connectWallet)));
+  body.querySelectorAll("[data-wm-view]").forEach(b=>b.addEventListener("click",()=>{walletView=b.dataset.wmView;renderWalletModal();focusModal();}));
+  const cp=document.getElementById("copyAddress"); if(cp)cp.addEventListener("click",()=>copyText(wallet.address,"Wallet address copied."));
+  const rf=document.getElementById("refreshBalances"); if(rf)rf.addEventListener("click",refreshBalances);
+  const dc=document.getElementById("disconnectWallet"); if(dc)dc.addEventListener("click",disconnectWallet);
+}
+function focusModal(){
+  const dlg=document.getElementById("walletDialog");
+  const first=dlg.querySelector(".wm-row,.btn,.wm-close");
+  if(first)first.focus();
+}
+function openWalletModal(view,trigger){
+  lastTrigger=trigger||document.activeElement;
+  walletView=view||(wallet.address?"account":"list");
+  const ov=document.getElementById("walletModal");
+  ov.hidden=false;
+  requestAnimationFrame(()=>ov.classList.add("open"));
+  document.body.classList.add("modal-open");
+  renderWalletModal(); focusModal();
+}
+function closeWalletModal(){
+  const ov=document.getElementById("walletModal");
+  ov.classList.remove("open");
+  document.body.classList.remove("modal-open");
+  setTimeout(()=>{ov.hidden=true;},240);
+  if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();
+}
+document.getElementById("walletModal").addEventListener("click",(e)=>{
+  if(e.target.id==="walletModal")closeWalletModal();
+});
+document.addEventListener("keydown",(e)=>{
+  const ov=document.getElementById("walletModal");
+  if(ov.hidden)return;
+  if(e.key==="Escape"){closeWalletModal();return;}
+  if(e.key!=="Tab")return;
+  const items=[...ov.querySelectorAll("button,a[href]")].filter(el=>!el.disabled&&el.offsetParent!==null);
+  if(!items.length)return;
+  const first=items[0], last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+function renderHoldings(){
+  const box=document.getElementById("holdings"); if(!box) return;
+  const p=planState(); lastPlan=p;
+  const card=(leg,i,held,units,target)=>{
+    const drift=held-target, pct=target>0?Math.min(100,held/target*100):0;
+    const pill=!wallet.address?'<span class="hold-pill flat">Connect to compare</span>'
+      :drift>=0?'<span class="hold-pill up">+'+fmtUsd(drift)+' above target</span>'
+      :'<span class="hold-pill down">'+fmtUsd(-drift)+' to top up</span>';
+    return '<div class="hold-card"><div class="hold-card-top"><span class="hold-dot" style="background:'+LEG_STYLE[i].bg+'"></span><b>'+esc(cleanLabel(leg.label))+'</b><span class="hold-val">'+fmtUsd(held)+'</span></div>'+
+      '<div class="hold-meta"><span>'+(wallet.address?units.toFixed(units>=100?2:4)+" "+esc(leg.symbol)+" held":"Target "+Math.round(p.g.w[i]*100)+"% of basket")+'</span><span>Target '+fmtUsd(target)+'</span></div>'+
+      '<div class="hold-progress" aria-hidden="true"><i style="width:'+pct+'%;background:'+LEG_STYLE[i].bg+'"></i></div>'+pill+'</div>';
+  };
+  if(!wallet.address){
+    document.getElementById("holdingsIntro").textContent="Your basket target, leg by leg. Connect a wallet and SchoolFees compares what you already hold with each target.";
+    box.innerHTML='<div class="hold-grid">'+DATA.legs.map((leg,i)=>p.g.w[i]?card(leg,i,p.basketUsd*p.g.w[i],0,p.basketUsd*p.g.w[i]):"").join("")+'</div>';
+    return;
+  }
+  let heldUsd=0;
+  const rows=DATA.legs.map((leg,i)=>{
+    if(!p.g.w[i]) return "";
+    let units=wallet.tokens[MINTS[i].mint]||0;
+    if(i===4) units+=(wallet.sol||0);
+    const held=units*(leg.priceUsd||0); heldUsd+=held;
+    return card(leg,i,held,units,p.basketUsd*p.g.w[i]);
+  }).join("");
+  const totalDrift=heldUsd-p.basketUsd;
+  document.getElementById("holdingsIntro").textContent="Real balances from your wallet against this plan target, priced live. Top up only what is short, leg by leg.";
+  box.innerHTML='<div class="hold-grid">'+rows+
+    '<div class="hold-card" style="background:var(--green);border-color:var(--green);color:#fff"><div class="hold-card-top"><b>Basket held in wallet</b><span class="hold-val">'+fmtUsd(heldUsd)+'</span></div>'+
+    '<div class="hold-meta" style="color:#d7ecdf"><span>Across the basket legs</span><span>'+(totalDrift>=0?"+"+fmtUsd(totalDrift)+" above basket target":fmtUsd(-totalDrift)+" below basket target")+'</span></div></div></div>';
+}
+function renderBuyList(){
+  const box=document.getElementById("buyList"); if(!box) return;
+  const p=planState();
+  box.innerHTML=DATA.legs.map((leg,i)=>{
+    if(!p.g.w[i]) return "";
+    const usd=p.basketUsd*p.g.w[i];
+    const known=MINTS[i]&&(!MINTS[i].onlySymbol||MINTS[i].onlySymbol.test(leg.symbol||""));
+    return '<div class="buy-row"><div><b>'+esc(cleanLabel(leg.label))+' - '+fmtUsd(usd)+'</b><span>'+(i===0?"Get USDC, the dollar anchor of the basket.":"Swap USDC into "+esc(MINTS[i].buySymbol)+" in your wallet.")+(known?' Mint '+MINTS[i].mint.slice(0,4)+"..."+MINTS[i].mint.slice(-4)+", check it on Jupiter before approving.":" Opens Jupiter search for this stock, check the mint before approving.")+'</span></div><a class="btn primary" target="_blank" rel="noopener" href="'+jupiterUrl(i,usd)+'">Buy on Jupiter</a></div>';
+  }).join("");
+  const months=p.days/30.44, gapUsd=p.basketUsd-p.fee;
+  document.getElementById("paceLine").innerHTML=gapUsd<0&&months>=1
+    ? "Pace to close the gap: about <strong>"+fmt(-gapUsd*p.rate/months)+" a month</strong> for "+Math.floor(months)+" months. Save the plan, share it, and set a reminder."
+    : "Save this plan, share it with family, and set a reminder before fees are due on "+p.due+".";
+}
+async function rpc(method,params){
+  const res=await fetch("https://api.mainnet-beta.solana.com",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+  if(!res.ok) throw new Error("Solana RPC returned "+res.status);
+  const j=await res.json(); if(j.error) throw new Error(j.error.message||"Solana RPC error");
+  return j.result;
+}
+async function refreshBalances(){
+  if(!wallet.address) return;
+  wallet.error="";
+  try{
+    try{
+      const r=await fetch("/api/balance?address="+encodeURIComponent(wallet.address));
+      if(r.ok){const d=await r.json(); wallet.sol=d.sol; wallet.tokens=d.tokens||{}; renderWallet(); return;}
+    }catch(e){/* static host: fall through to direct RPC */}
+    const bal=await rpc("getBalance",[wallet.address,{commitment:"confirmed"}]);
+    wallet.sol=(bal.value||0)/1e9;
+    const programs=["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA","TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"];
+    wallet.tokens={};
+    for(const prog of programs){
+      try{
+        const r=await rpc("getTokenAccountsByOwner",[wallet.address,{programId:prog},{encoding:"jsonParsed",commitment:"confirmed"}]);
+        (r.value||[]).forEach(a=>{const info=a.account.data.parsed.info;const amt=info.tokenAmount.uiAmount||0;wallet.tokens[info.mint]=(wallet.tokens[info.mint]||0)+amt;});
+      }catch(e){/* one program failing should not hide the other */}
+    }
+  }catch(e){ wallet.error="Balances could not be read right now. Your wallet is connected, try Refresh balances in a moment."; }
+  renderWallet();
+}
+async function connectWallet(name){
+  const provider=getProvider(name);
+  if(!provider){ connectError=name+" was not detected in this browser. Install it from its official site, or open this page in the "+name+" app browser."; connectingName=name; walletView="error"; openWalletModal("error"); return; }
+  connectingName=name; connectError=""; walletView="connecting";
+  if(document.getElementById("walletModal").hidden) openWalletModal("connecting"); else renderWalletModal();
+  renderWallet();
+  try{
+    const resp=await provider.connect();
+    const pk=(resp&&resp.publicKey)||provider.publicKey;
+    if(!pk) throw new Error("No public key returned");
+    wallet={provider,name,address:pk.toString(),sol:null,tokens:{},error:""};
+    if(provider.on) provider.on("accountChanged",(pk2)=>{ if(pk2){wallet.address=pk2.toString();wallet.sol=null;renderWallet();refreshBalances();} else disconnectWallet(); });
+    connectingName=""; walletView="account";
+    toast(name+" connected: "+shortAddr(wallet.address));
+    renderWallet(); await refreshBalances();
+  }catch(e){
+    connectingName=name;
+    connectError="The connection was not approved in "+name+".";
+    walletView="error"; renderWallet(); renderWalletModal(); focusModal();
+  }
+}
+async function disconnectWallet(){
+  try{ if(wallet.provider&&wallet.provider.disconnect) await wallet.provider.disconnect(); }catch(e){}
+  wallet={provider:null,name:"",address:"",sol:null,tokens:{},error:""};
+  connectingName=""; connectError=""; walletView="list";
+  toast("Wallet disconnected."); renderWallet(); closeWalletModal();
+}
+function savedKey(){return "schoolfees.plans."+(wallet.address||"guest");}
+function loadSaved(){try{return JSON.parse(localStorage.getItem(savedKey())||"[]");}catch(e){return[];}}
+function renderSavedPlans(){
+  const box=document.getElementById("savedPlans"); if(!box) return;
+  const plans=loadSaved();
+  box.innerHTML=plans.length?plans.map((pl,idx)=>'<div class="saved-plan"><div><b>'+esc(pl.child||"School fees plan")+' - '+fmtUsd(pl.fee)+'</b><span>Due '+esc(pl.due)+' - '+esc(pl.home)+' '+Number(pl.amt).toLocaleString()+' put in'+(pl.signed?" - signed by "+shortAddr(pl.address):"")+'</span></div><div class="btn-row"><button type="button" class="btn" data-load-plan="'+idx+'">Load</button><button type="button" class="btn" data-delete-plan="'+idx+'">Delete</button></div></div>').join("")
+    : '<p style="margin-top:14px">No saved plans on this device yet'+(wallet.address?" for this wallet.":". Connect a wallet to tie plans to your address.")+'</p>';
+  box.querySelectorAll("[data-load-plan]").forEach(b=>b.addEventListener("click",()=>{
+    const pl=loadSaved()[Number(b.dataset.loadPlan)]; if(!pl) return;
+    home=pl.home; document.getElementById("currency").value=pl.home;
+    document.getElementById("fee").value=Number(pl.fee).toLocaleString("en-US");
+    document.getElementById("naira").value=Number(pl.amt).toLocaleString(CUR[home].locale);
+    document.getElementById("due").value=pl.due; document.getElementById("child").value=pl.child||"";
+    renderChips(); setBanner(); render(); toast("Plan loaded.");
+  }));
+  box.querySelectorAll("[data-delete-plan]").forEach(b=>b.addEventListener("click",()=>{
+    const plans2=loadSaved(); plans2.splice(Number(b.dataset.deletePlan),1);
+    localStorage.setItem(savedKey(),JSON.stringify(plans2)); renderSavedPlans(); toast("Saved plan deleted.");
+  }));
+}
+async function savePlan(){
+  const p=planState(); let signed=false;
+  if(wallet.address&&wallet.provider&&wallet.provider.signMessage){
+    try{
+      const msg="SchoolFees plan\nFee: $"+p.fee+"\nDue: "+p.due+"\nHome currency: "+p.home+" "+p.amt+"\nWallet: "+wallet.address+"\nThis signature only saves your plan on this device. It moves no money.";
+      await wallet.provider.signMessage(new TextEncoder().encode(msg),"utf8");
+      signed=true;
+    }catch(e){ toast("Signature was not approved, plan not saved."); return; }
+  }
+  const plans=loadSaved();
+  plans.unshift({fee:p.fee,amt:p.amt,due:p.due,child:p.child,home:p.home,address:wallet.address,signed,savedAt:new Date().toISOString()});
+  localStorage.setItem(savedKey(),JSON.stringify(plans.slice(0,12)));
+  renderSavedPlans(); toast(signed?"Plan saved and signed by your wallet.":"Plan saved on this device. Connect a wallet to sign plans.");
+}
+function shareUrl(){
+  const p=planState(); const u=new URL(location.href);
+  u.searchParams.set("fee",p.fee); u.searchParams.set("amt",p.amt); u.searchParams.set("cur",p.home); u.searchParams.set("due",p.due);
+  if(p.child) u.searchParams.set("child",p.child); else u.searchParams.delete("child");
+  return u.toString();
+}
+async function copyText(text,msg){
+  try{ await navigator.clipboard.writeText(text); toast(msg); }
+  catch(e){ prompt("Copy this:",text); }
+}
+function exportSummary(){
+  const p=planState(); const gap=p.basketUsd-p.fee;
+  const lines=["SchoolFees plan"+(p.child?" for "+p.child:""),
+   "Fee: "+fmtUsd(p.fee)+" due "+p.due+" ("+p.days+" days)",
+   "Put in: "+fmt(p.amt)+" at "+fmtRate(p.rate)+" per dollar ("+(DATA.source==="live"?"live":"SAMPLE")+" rate, Data by CoinGecko API)",
+   "Basket: "+fmtUsd(p.basketUsd)+" - "+(gap>=0?"ahead by "+fmt(gap*p.rate):"short by "+fmt(-gap*p.rate)),
+   "Mix: "+DATA.legs.map((l,i)=>p.g.w[i]?cleanLabel(l.label)+" "+Math.round(p.g.w[i]*100)+"%":null).filter(Boolean).join(", "),
+   "Wallet: "+(wallet.address?wallet.address:"not connected"),
+   "Share link: "+shareUrl(),
+   "Self-custodial. You approve every swap in your own wallet. Not financial advice."];
+  copyText(lines.join("\n"),"Plan summary copied.");
+}
+function addReminder(){
+  const p=planState();
+  const remind=new Date(p.due+"T09:00:00Z"); remind.setUTCDate(remind.getUTCDate()-30);
+  const stamp=(d)=>d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SchoolFees//Plan//EN","BEGIN:VEVENT","UID:schoolfees-"+Date.now()+"@schoolfees","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(remind),"SUMMARY:SchoolFees top-up check"+(p.child?" for "+p.child:""),"DESCRIPTION:Check your SchoolFees plan. Fee "+fmtUsd(p.fee)+" due "+p.due+". "+shareUrl(),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="schoolfees-reminder.ics"; a.click();
+  toast("Reminder file downloaded for 30 days before fees are due.");
+}
+document.getElementById("navWalletBtn").addEventListener("click",(e)=>openWalletModal(wallet.address?"account":"list",e.currentTarget));
+document.getElementById("openWalletBtn").addEventListener("click",(e)=>openWalletModal(wallet.address?"account":"list",e.currentTarget));
+document.getElementById("savePlan").addEventListener("click",savePlan);
+document.getElementById("sharePlan").addEventListener("click",()=>copyText(shareUrl(),"Share link copied."));
+document.getElementById("exportPlan").addEventListener("click",exportSummary);
+document.getElementById("reminderBtn").addEventListener("click",addReminder);
+// Share link params
+(function(){const q=new URLSearchParams(location.search);
+  if(q.get("cur")&&CUR[q.get("cur")]){home=q.get("cur");document.getElementById("currency").value=home;}
+  if(q.get("fee"))document.getElementById("fee").value=Number(q.get("fee")).toLocaleString("en-US");
+  if(q.get("amt"))document.getElementById("naira").value=Number(q.get("amt")).toLocaleString(CUR[home].locale);
+  if(q.get("due"))document.getElementById("due").value=q.get("due");
+  if(q.get("child"))document.getElementById("child").value=q.get("child");
+})();
+renderWallet();
+
 renderChips();
 setBanner();
 render();
