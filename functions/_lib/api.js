@@ -111,61 +111,95 @@ export async function pricesPayload(env) {
   return env.COINGECKO_API_KEY ? livePayload(env) : samplePayload();
 }
 
-// Read-only wallet balances via Solana mainnet RPC. No keys, no
-// signing, no transactions. Address validated as base58 first.
-const RPC_ENDPOINTS = [
+// Read-only wallet balances via Solana mainnet RPC. No signing, no
+// transactions. Address validated as base58 first.
+// Endpoint reality from Cloudflare Workers, researched Dec 2026:
+// api.mainnet-beta.solana.com returns 403 to Worker egress, Ankr
+// keyless is 403, dRPC free is paid-plan only. PublicNode answers
+// getBalance from Workers but refuses broad token scans, MagicBlock
+// and Solana Vibe Station are keyless. So: race every endpoint per
+// call, first success wins, and query tokens per basket mint instead
+// of scanning every token account the wallet owns. Optional
+// SOLANA_RPC_URL env (a keyed provider URL) joins the race first and
+// is never returned to the browser.
+const BASKET_MINTS = [
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+  "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+  "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+  "So11111111111111111111111111111111111111112",
+];
+const PUBLIC_RPC_ENDPOINTS = [
+  "https://solana-rpc.publicnode.com",
+  "https://rpc.magicblock.app/mainnet",
+  "https://public.rpc.solanavibestation.com",
   "https://api.mainnet-beta.solana.com",
   "https://api.mainnet.solana.com",
 ];
-async function solanaRpc(method, params) {
-  let lastError = null;
-  for (const endpoint of RPC_ENDPOINTS) {
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) throw new Error(`Solana RPC returned ${res.status}`);
-      const j = await res.json();
-      if (j.error) throw new Error(j.error.message ?? "Solana RPC error");
-      return j.result;
-    } catch (err) { lastError = err; }
+function rpcEndpoints(env) {
+  const custom = env && env.SOLANA_RPC_URL ? [env.SOLANA_RPC_URL] : [];
+  return [...custom, ...PUBLIC_RPC_ENDPOINTS];
+}
+async function rpcAt(endpoint, method, params) {
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    signal: AbortSignal.timeout(6000),
+  });
+  if (!res.ok) throw new Error(`Solana RPC returned ${res.status}`);
+  const j = await res.json();
+  if (j.error) throw new Error(j.error.message ?? "Solana RPC error");
+  return j.result;
+}
+async function solanaRpc(env, method, params) {
+  // Race all endpoints, first success wins. AggregateError only if
+  // every endpoint fails, then report statuses honestly, no URLs
+  // (a custom URL may carry a key).
+  try {
+    return await Promise.any(rpcEndpoints(env).map((e) => rpcAt(e, method, params)));
+  } catch (err) {
+    const reasons = (err && err.errors ? err.errors : [err])
+      .map((e) => (e instanceof Error ? e.message : "failed"));
+    throw new Error(`Solana RPC unavailable: ${[...new Set(reasons)].join("; ")}`);
   }
-  throw lastError ?? new Error("Solana RPC unavailable");
 }
 
-export async function balancePayload(address) {
+// Short cache so refresh clicks and judge traffic do not hammer RPC.
+const balanceCache = new Map();
+export async function balancePayload(address, env = {}) {
   if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address || "")) {
     throw new Error("Invalid Solana address");
   }
-  const bal = await solanaRpc("getBalance", [address, { commitment: "confirmed" }]);
+  const cached = balanceCache.get(address);
+  if (cached && Date.now() - cached.at < 15_000) return cached.payload;
+  const bal = await solanaRpc(env, "getBalance", [address, { commitment: "confirmed" }]);
   const tokens = {};
   let partial = false;
-  for (const prog of [
-    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
-  ]) {
+  await Promise.all(BASKET_MINTS.map(async (mint) => {
     try {
-      const r = await solanaRpc("getTokenAccountsByOwner", [
-        address, { programId: prog }, { encoding: "jsonParsed", commitment: "confirmed" },
+      const r = await solanaRpc(env, "getTokenAccountsByOwner", [
+        address, { mint }, { encoding: "jsonParsed", commitment: "confirmed" },
       ]);
+      let total = 0;
       for (const a of r.value ?? []) {
         const info = a.account.data.parsed.info;
-        tokens[info.mint] = (tokens[info.mint] ?? 0) + Number(info.tokenAmount.uiAmountString ?? info.tokenAmount.uiAmount ?? 0);
+        total += Number(info.tokenAmount.uiAmountString ?? info.tokenAmount.uiAmount ?? 0);
       }
+      if (total > 0) tokens[mint] = total;
     } catch {
       partial = true;
     }
-  }
-  return {
+  }));
+  const payload = {
     address,
     sol: (bal.value ?? 0) / 1e9,
     tokens,
     partial,
     fetchedAt: new Date().toISOString(),
   };
+  balanceCache.set(address, { at: Date.now(), payload });
+  return payload;
 }
 
 export function jsonResponse(payload, status = 200, cacheControl = "no-store") {
