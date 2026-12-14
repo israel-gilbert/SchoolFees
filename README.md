@@ -10,7 +10,7 @@ fee-covering basket at live prices and answers in your home currency:
 Nigeria is featured first, with live Naira pricing. Home currencies
 supported with live rates: NGN, USD, GBP, EUR, KES, GHS and ZAR.
 
-- Live demo: _to be added_
+- Live demo: https://schoolfees.pages.dev
 - Repository: https://github.com/israel-gilbert/SchoolFees
 - Data by CoinGecko API
 
@@ -224,5 +224,5 @@ schoolfees/
 ## Links
 
 - Repository: https://github.com/israel-gilbert/SchoolFees
-- Live demo: _to be added_
+- Live demo: https://schoolfees.pages.dev
 - CoinGecko API docs: https://docs.coingecko.com/
